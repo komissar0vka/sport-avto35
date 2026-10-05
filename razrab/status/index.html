@@ -1,0 +1,931 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Спорт-авто — что есть на платформе</title>
+<style>
+  :root{
+    --accent:#e4002b;
+    --ink:#111417;
+    --ink-2:#3a4048;
+    --muted:#6b7280;
+    --line:#e6e8eb;
+    --bg:#ffffff;
+    --bg-2:#f6f7f8;
+    --bg-3:#0f1115;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+  header.top{
+    background:var(--bg-3);
+    color:#fff;
+    padding:40px 0 34px;
+    border-bottom:3px solid var(--accent);
+  }
+  header.top .wrap{display:flex;flex-direction:column;gap:10px}
+  .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.02em;text-transform:uppercase;font-size:14px}
+  .brand .dot{width:10px;height:10px;background:var(--accent);border-radius:2px;display:inline-block}
+  header.top h1{margin:6px 0 0;font-size:30px;line-height:1.2;font-weight:800}
+  header.top p{margin:0;color:#aab0b8;max-width:70ch}
+  .meta{margin-top:10px;font-size:13px;color:#8b929b}
+
+  .layout{display:grid;grid-template-columns:240px 1fr;gap:48px;padding:44px 0 90px}
+  nav.toc{
+    position:sticky;top:24px;align-self:start;
+    font-size:14px;max-height:calc(100vh - 48px);overflow:auto;
+  }
+  nav.toc strong{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:16px 0 8px}
+  nav.toc a{display:block;color:var(--ink-2);padding:4px 0}
+  nav.toc a:hover{color:var(--accent);text-decoration:none}
+
+  main{min-width:0}
+  section{margin-bottom:52px}
+  h2{
+    font-size:22px;font-weight:800;margin:0 0 6px;
+    padding-bottom:10px;border-bottom:2px solid var(--ink);
+    display:flex;align-items:baseline;gap:12px;
+  }
+  h2 .tag{font-size:12px;font-weight:700;color:#fff;background:var(--accent);padding:3px 8px;border-radius:6px;text-transform:none;letter-spacing:0}
+  .section-lead{color:var(--ink-2);margin:12px 0 22px}
+
+  .page{
+    border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 20px;margin:14px 0;background:var(--bg);
+  }
+  .page:target{border-color:var(--accent);box-shadow:0 0 0 3px rgba(228,0,43,.12)}
+  .page h3{margin:0 0 4px;font-size:17px;font-weight:750}
+  .page .route{
+    font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    color:var(--muted);background:var(--bg-2);border:1px solid var(--line);
+    padding:1px 7px;border-radius:6px;display:inline-block;margin-left:8px;vertical-align:middle;
+  }
+  .page p{margin:8px 0 0}
+  .page ul{margin:8px 0 0;padding-left:20px}
+  .page li{margin:3px 0}
+  .page .role{
+    display:inline-block;font-size:12px;color:var(--ink-2);
+    background:var(--bg-2);border:1px solid var(--line);border-radius:20px;
+    padding:1px 10px;margin:8px 6px 0 0;
+  }
+  .k{font-weight:650;color:var(--ink)}
+  .note{
+    background:var(--bg-2);border-left:3px solid var(--accent);
+    padding:12px 16px;border-radius:0 10px 10px 0;margin:16px 0;font-size:15px;color:var(--ink-2);
+  }
+  table.spec{border-collapse:collapse;width:100%;margin:10px 0 0;font-size:14px}
+  table.spec td{border:1px solid var(--line);padding:7px 10px;vertical-align:top}
+  table.spec td:first-child{width:180px;font-weight:650;background:var(--bg-2);white-space:nowrap}
+  @media (max-width:560px){table.spec td:first-child{width:auto}}
+
+  .api-group{border:1px solid var(--line);border-radius:var(--radius);margin:14px 0;overflow:hidden}
+  .api-group > h3{
+    margin:0;padding:12px 18px;background:var(--bg-2);border-bottom:1px solid var(--line);
+    font-size:15px;font-weight:750;
+  }
+  .api-group > h3 .base{
+    font:12px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    color:var(--muted);margin-left:8px;font-weight:500;
+  }
+  .api-group .desc{padding:10px 18px 2px;color:var(--ink-2);font-size:14px;margin:0}
+  .ep{
+    display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;
+    padding:8px 18px;border-top:1px solid var(--line);
+    font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  .ep:first-of-type{border-top:1px solid var(--line)}
+  .m{
+    font-weight:700;font-size:11px;letter-spacing:.03em;padding:2px 7px;border-radius:5px;
+    color:#fff;flex:none;min-width:52px;text-align:center;font-family:inherit;
+  }
+  .m.get{background:#1f7a3d}
+  .m.post{background:#1666c7}
+  .m.patch{background:#8a5a00}
+  .m.put{background:#6b3fa0}
+  .m.delete{background:var(--accent)}
+  .ep .path{color:var(--ink)}
+  .ep .who{
+    font:12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    color:var(--muted);margin-left:auto;
+  }
+  .ep .who.admin-only{color:var(--accent)}
+
+  footer{border-top:1px solid var(--line);padding:26px 0 60px;color:var(--muted);font-size:13px}
+
+  @media (max-width:900px){
+    .layout{grid-template-columns:1fr;gap:0;padding-top:28px}
+    nav.toc{display:none}
+    header.top h1{font-size:24px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> Спорт-авто · avto.komissarovka.ru</div>
+    <h1>Что есть на платформе — по каждой странице, логика от А до Я</h1>
+    <p>Функциональный обзор всего, что сейчас работает: публичный сайт, личный кабинет клиента, админ-панель и приложение СТО — постранично. Ниже отдельным блоком — техническая часть: стек, сервисы, фоновые задачи, база данных, интеграции и полный список API. Механика подбора не раскрывается.</p>
+    <div class="meta">Обновлено 31.08.2026 · внутренний документ</div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc">
+    <strong>Разделы</strong>
+    <a href="#site">Публичный сайт</a>
+    <a href="#account">Личный кабинет</a>
+    <a href="#admin">Админ-панель</a>
+    <a href="#manager">Кабинет менеджера</a>
+    <a href="#sto">Приложение СТО</a>
+    <a href="#cross">Сквозные механизмы</a>
+    <a href="#data">Данные и уведомления</a>
+    <strong>Техническая часть</strong>
+    <a href="#stack">Стек и хостинг</a>
+    <a href="#services">Сервисы и фоновые задачи</a>
+    <a href="#authz">Аутентификация и роли</a>
+    <a href="#db">База данных</a>
+    <a href="#integrations">Интеграции</a>
+    <a href="#api">Справочник API</a>
+    <a href="#statuses">Модели статусов</a>
+    <a href="#notifications">Уведомления</a>
+    <a href="#ops">Окружение и эксплуатация</a>
+    <a href="#limits">Известные ограничения</a>
+  </nav>
+
+  <main>
+
+  <!-- ================= ПУБЛИЧНЫЙ САЙТ ================= -->
+  <section id="site">
+    <h2>Публичный сайт <span class="tag">avto.komissarovka.ru</span></h2>
+    <p class="section-lead">Интернет-магазин автотоваров + запись в автосервис. Доступен без входа; часть действий (избранное, заказ, запись в кабинете) требует авторизации по коду из письма.</p>
+
+    <div class="page" id="p-home">
+      <h3>Главная <span class="route">/</span></h3>
+      <p>Витрина: крупный баннер, подборки товаров, плитки категорий, блок услуг СТО, актуальные акции, свежие статьи блога. Отсюда ведут переходы во все основные разделы. Внизу справа — плавающий виджет ассистента.</p>
+    </div>
+
+    <div class="page" id="p-catalog">
+      <h3>Каталог <span class="route">/catalog</span></h3>
+      <p>Список категорий товаров с количеством позиций в каждой. Показываются только категории, где есть товар, доступный к продаже. Клик по категории ведёт в её список.</p>
+    </div>
+
+    <div class="page" id="p-category">
+      <h3>Категория <span class="route">/catalog/:category</span></h3>
+      <p>Список товаров категории. Карточка товара: фото (или заглушка «Фото товара отсутствует»), название, бренд, цена, наличие — <span class="k">в наличии / мало / под заказ</span>.</p>
+      <ul>
+        <li>Фильтр по бренду, сортировка (популярные / по цене / новинки), постраничная выдача.</li>
+        <li>Выпадающий список «Все товары / {моя машина}» в шапке страницы (не в панели фильтров — заметнее, не нужно листать/открывать фильтры). Виден, только если в гараже кабинета есть хотя бы один автомобиль; если их несколько — можно выбрать, по какому именно фильтровать (не привязано к «активному» авто из шапки сайта, выбор локальный для этой страницы). По умолчанию — «Все товары», без фильтра. Раньше на этом месте передавался <code>vehicleId</code>, которого бэкенд не читает вообще — фильтр молча ничего не делал; исправлено 2026-09-01, теперь передаются реальные <code>vehicleMake</code>/<code>vehicleModel</code> через тот же <code>product_fitment</code>, что и у VIN-поиска.</li>
+      </ul>
+    </div>
+
+    <div class="page" id="p-product">
+      <h3>Товар <span class="route">/product/:id</span></h3>
+      <p>Фото и галерея, название, бренд, артикул, цена, наличие, описание. Кнопки «В корзину» и «В избранное» (гостю — предложение войти).</p>
+      <ul>
+        <li><span class="k">Отзывы:</span> общий рейтинг звёздами и список отзывов. Авторизованный клиент может оставить один отзыв на товар (оценка + текст). Рейтинг товара складывается только из реальных отзывов покупателей.</li>
+      </ul>
+    </div>
+
+    <div class="page" id="p-auto">
+      <h3>Мой автомобиль — лендинг <span class="route">/auto</span></h3>
+      <p>Объясняет, зачем указывать машину, и предлагает два пути: подбор по марке/модели или поиск по VIN.</p>
+    </div>
+
+    <div class="page" id="p-auto-select">
+      <h3>Подбор по автомобилю <span class="route">/auto/select</span></h3>
+      <p>Пошагово: марка → модель → год/модификация. Справочник марок и моделей — актуальная база авторынка РФ, включая отечественные и китайские бренды. Результат — автомобиль сохраняется в гараже кабинета и используется для сужения каталога.</p>
+    </div>
+
+    <div class="page" id="p-auto-detail">
+      <h3>Карточка автомобиля <span class="route">/auto/:id</span></h3>
+      <p>Сведения о выбранной модели, фото модели, переход к подходящим товарам, добавление машины в гараж.</p>
+    </div>
+
+    <div class="page" id="p-vin">
+      <h3>Поиск по VIN <span class="route">/vin-search</span></h3>
+      <p>Поле ввода VIN. По номеру определяется автомобиль и доступные о нём данные. Если полные данные недоступны — показывается марка (по коду производителя), а модель/год клиент уточняет вручную. Дальше — переход к подбору и сохранению машины.</p>
+      <p><b>Подбор масла</b> (добавлено 2026-09-01): после распознавания VIN отдельным блоком показываются подходящие моторные масла — реальный, покупаемый комплект (какие банки каких объёмов взять), а не просто список товаров. Клиент может поправить требуемый объём (по умолчанию 4 л — явно подписано как ориентир, не паспортное значение). Совместимость — по уже одобренному сопоставлению OEM-допусков (<code>product_fitment</code>), без прямого сравнения вязкости/ACEA (см. лимиты). «Надёжные» (<span class="k">certain</span>) и «под вопросом» (<span class="k">questionable</span>) варианты показаны раздельно, вторые — свёрнуты по умолчанию. Для каждого варианта — реальная цена и реальный остаток по каждому из 3 магазинов сайта, с пометкой можно ли собрать комплект целиком в одном месте.</p>
+    </div>
+
+    <div class="page" id="p-service">
+      <h3>Услуги СТО — лендинг <span class="route">/service</span></h3>
+      <p>Список видов работ (ТО, диагностика, шиномонтаж и т.д.) с ценой «от» и длительностью, точки автосервиса, кнопка записи.</p>
+    </div>
+
+    <div class="page" id="p-service-detail">
+      <h3>Услуга <span class="route">/service/:service</span></h3>
+      <p>Описание конкретной услуги, цена и длительность, связанная статья блога (если задана), кнопка «Записаться».</p>
+    </div>
+
+    <div class="page" id="p-booking">
+      <h3>Запись на сервис <span class="route">/service/booking</span></h3>
+      <p>Мастер записи в 5 шагов:</p>
+      <ul>
+        <li><span class="k">1. Услуга</span> — что нужно сделать.</li>
+        <li><span class="k">2. Точка СТО</span> — где обслуживаться.</li>
+        <li><span class="k">3. Дата и время</span> — ближайшие дни и свободные слоты. Слоты рассчитываются по графику мастеров выбранной точки и уже занятым записям.</li>
+        <li><span class="k">4. Контакты</span> — имя, телефон, автомобиль, комментарий.</li>
+        <li><span class="k">5. Подтверждение</span> — заявка создаётся со статусом «ожидает подтверждения», клиенту уходит письмо «Заявка принята». Запись сразу видна в кабинете клиента и в календаре администратора.</li>
+      </ul>
+    </div>
+
+    <div class="page" id="p-service-location">
+      <h3>Автосервис по точке <span class="route">/service/location/:location</span></h3>
+      <p>Страница конкретной точки сервиса: адрес, часы работы, перечень услуг, запись.</p>
+    </div>
+
+    <div class="page" id="p-shops">
+      <h3>Магазины <span class="route">/shops</span> · <span class="route">/shops/:id</span></h3>
+      <p>Список реальных точек в Вологде (адрес, телефон, часы, карта) и детальная страница каждой точки.</p>
+    </div>
+
+    <div class="page" id="p-offers">
+      <h3>Акции <span class="route">/offers</span></h3>
+      <p>Список акций: заголовок, описание, срок действия. Наполняется вручную через админку («Блог и акции»).</p>
+    </div>
+
+    <div class="page" id="p-delivery">
+      <h3>Доставка <span class="route">/delivery</span></h3>
+      <p>Информационная страница: условия доставки и самовывоза.</p>
+    </div>
+
+    <div class="page" id="p-business">
+      <h3>Бизнесу / B2B <span class="route">/business</span> · <span class="route">/business/fleet</span></h3>
+      <p>Лендинг для юридических лиц и отдельная страница по обслуживанию автопарков — условия работы и форма заявки.</p>
+    </div>
+
+    <div class="page" id="p-blog">
+      <h3>Блог <span class="route">/blog</span> · <span class="route">/blog/:article</span></h3>
+      <p>Список статей и страница статьи. Статья может ссылаться на связанную услугу. Наполняется через админку.</p>
+    </div>
+
+    <div class="page" id="p-about">
+      <h3>О компании <span class="route">/about</span> · Контакты <span class="route">/contacts</span></h3>
+      <p>Информационные страницы. На «Контактах» — адреса, телефон, ссылки на соцсети (телефон и соцсети берутся из настроек сайта).</p>
+    </div>
+
+    <div class="page" id="p-cart">
+      <h3>Корзина <span class="route">/cart</span></h3>
+      <p>Позиции, изменение количества, суммы, удаление, переход к оформлению. Содержимое хранится в браузере покупателя.</p>
+    </div>
+
+    <div class="page" id="p-checkout">
+      <h3>Оформление заказа <span class="route">/checkout</span></h3>
+      <p>Данные получателя, выбор «доставка / самовывоз» (с выбором точки), промокод, списание бонусов, способ оплаты. После оформления заказ появляется в кабинете, клиенту уходит письмо-подтверждение со списком позиций и суммой.</p>
+    </div>
+
+    <div class="page" id="p-search">
+      <h3>Поиск <span class="route">/search</span></h3>
+      <p>Общий поиск по каталогу. Быстрый поиск также встроен в шапку сайта.</p>
+    </div>
+
+    <div class="page" id="p-privacy">
+      <h3>Политика конфиденциальности <span class="route">/privacy</span></h3>
+      <p>Юридическая страница.</p>
+    </div>
+
+    <div class="page" id="p-404">
+      <h3>Страница не найдена <span class="route">/*</span></h3>
+      <p>Показывается для любого несуществующего адреса, с возвратом на главную.</p>
+    </div>
+  </section>
+
+  <!-- ================= ЛИЧНЫЙ КАБИНЕТ ================= -->
+  <section id="account">
+    <h2>Личный кабинет <span class="tag">/account/*</span></h2>
+    <p class="section-lead">Доступен после входа. Вход — по одноразовому коду на e-mail; при первом входе клиент заполняет короткую анкету «О себе».</p>
+
+    <div class="page">
+      <h3>Обзор <span class="route">/account</span></h3>
+      <p>Сводка: автомобили, последние заказы, ближайшие записи, баланс бонусов, быстрые ссылки в разделы.</p>
+    </div>
+
+    <div class="page">
+      <h3>Мои автомобили <span class="route">/account/cars</span></h3>
+      <p>Гараж клиента: сохранённые машины с фото модели. Добавление (подбор по марке/модели или по VIN) и удаление.</p>
+    </div>
+
+    <div class="page">
+      <h3>Мои заказы <span class="route">/account/orders</span> · <span class="route">/account/orders/:id</span></h3>
+      <p>Список заказов со статусом. Детальная страница: позиции, адрес доставки или точка самовывоза, телефон, использованные бонусы и промокод, итоговая сумма.</p>
+    </div>
+
+    <div class="page">
+      <h3>История обслуживания <span class="route">/account/service-history</span></h3>
+      <p>Выполненные работы по автомобилям клиента.</p>
+    </div>
+
+    <div class="page">
+      <h3>Мои записи <span class="route">/account/bookings</span></h3>
+      <p>Список записей на сервис со статусом. Карточка записи с двумя вкладками:</p>
+      <ul>
+        <li><span class="k">Информация</span> — услуга, дата, точка, автомобиль, цена, комментарий.</li>
+        <li><span class="k">Чат с сервисом</span> — двусторонняя переписка с приёмкой: вложения (фото / видео / PDF), непрочитанные помечаются точкой, при новом сообщении приходит push. Открывается сразу на чате, если есть непрочитанное.</li>
+      </ul>
+    </div>
+
+    <div class="page">
+      <h3>Бонусы <span class="route">/account/bonuses</span></h3>
+      <p>Баланс бонусов и история начислений/списаний. Показывается номер реальной карты лояльности со штрих-кодом и QR (или QR с номером телефона, если карта ещё не привязана). Данные о карте и баллах приходят из системы лояльности магазина.</p>
+    </div>
+
+    <div class="page">
+      <h3>Избранное <span class="route">/account/favorites</span></h3>
+      <p>Сохранённые товары. Привязаны к аккаунту и синхронизируются между устройствами.</p>
+    </div>
+
+    <div class="page">
+      <h3>Документы <span class="route">/account/documents</span></h3>
+      <p>Чеки и заказ-наряды. Раздел подготовлен; выгрузка документов из 1С планируется.</p>
+    </div>
+
+    <div class="page">
+      <h3>Настройки <span class="route">/account/settings</span></h3>
+      <p>Имя, телефон, номер карты вручную, согласие на маркетинговые рассылки, подписка на push-уведомления.</p>
+    </div>
+  </section>
+
+  <!-- ================= АДМИН-ПАНЕЛЬ ================= -->
+  <section id="admin">
+    <h2>Админ-панель <span class="tag">/admin/*</span></h2>
+    <p class="section-lead">Отдельный вход по логину и паролю (не связан с клиентской авторизацией). Роли: <span class="k">Администратор</span>, <span class="k">Колцентр</span>, <span class="k">Администратор СТО</span>, <span class="k">Мастер</span> — у каждой свой набор разделов.</p>
+
+    <div class="page">
+      <h3>Вход и приглашение <span class="route">/admin/login</span> · <span class="route">/admin/invite/:token</span></h3>
+      <p>Вход по логину/паролю. Нового сотрудника заводят по персональной ссылке-приглашению, по которой он задаёт свой пароль.</p>
+    </div>
+
+    <div class="page">
+      <h3>Записи <span class="route">/admin/bookings</span></h3>
+      <span class="role">Администратор</span><span class="role">Колцентр</span><span class="role">Администратор СТО</span><span class="role">Мастер</span>
+      <p>Календарь дня: колонка на каждого мастера, блоки записей по времени, линия текущего времени, мини-календарь для выбора даты, переключатель точки.</p>
+      <ul>
+        <li>Весь рабочий день (09:00–21:00) помещается на экран без прокрутки.</li>
+        <li>Свободные интервалы подсвечены — клик по ним создаёт запись с уже подставленным мастером и временем.</li>
+        <li>Создание записи (обязательны магазин, услуга, дата, время, телефон); перенос по дате и времени; смена мастера — в том числе перетаскиванием блока в другую колонку; изменение длительности — перетаскиванием нижнего края блока.</li>
+        <li>Статусы: ожидание / подтверждено / пришёл / не пришёл / завершено / отменено — быстрые кнопки в карточке.</li>
+        <li>Карточка записи: данные клиента и статистика его визитов, чат с клиентом (отдельная вкладка), внутренние заметки (видны только персоналу).</li>
+      </ul>
+    </div>
+
+    <div class="page">
+      <h3>Товары <span class="route">/admin/products</span></h3>
+      <span class="role">Администратор</span>
+      <p>Список каталога, создание и редактирование товара: название, цена, наличие, категория, фото (по ссылке или загрузкой файла). Товары из 1С и добавленные вручную помечаются раздельно — ручные правки и товары не затираются при обновлении каталога из 1С.</p>
+    </div>
+
+    <div class="page">
+      <h3>Совместимость с авто <span class="route">/admin/fitment</span> · <span class="route">/fitment-review</span></h3>
+      <span class="role">Администратор</span>
+      <p>Ручная таблица соответствия «товар ↔ марка/модель» и отдельная страница проверки/модерации совместимости.</p>
+    </div>
+
+    <div class="page">
+      <h3>Заказы <span class="route">/admin/orders</span></h3>
+      <span class="role">Администратор</span>
+      <p>Список заказов и карточка заказа: позиции, доставка или самовывоз, телефон клиента, бонусы и промокод, смена статуса. При переводе заказа «в работу» его позиции ставятся в очередь на списание остатков в 1С.</p>
+    </div>
+
+    <div class="page">
+      <h3>Блог и акции <span class="route">/admin/content</span></h3>
+      <span class="role">Администратор</span>
+      <p>Создание, редактирование и удаление статей блога и акций — сразу отражается на сайте.</p>
+    </div>
+
+    <div class="page">
+      <h3>Настройки <span class="route">/admin/settings</span></h3>
+      <span class="role">Администратор</span><span class="role">Колцентр</span><span class="role">Администратор СТО</span><span class="role">Мастер</span>
+      <ul>
+        <li><span class="k">Профиль</span> (все роли): имя, пароль, личная подписка на push о сообщениях в чатах записей.</li>
+        <li><span class="k">Точки</span> (Администратор и Администратор СТО): адрес, телефон, часы работы, шаг записи — эти параметры напрямую влияют на слоты в записи на сайте.</li>
+        <li><span class="k">Сайт</span> (только Администратор, только на avto-хосте): название компании, телефон, e-mail, ссылки на соцсети, флаги почтовых уведомлений, реквизиты платёжного шлюза.</li>
+      </ul>
+    </div>
+
+    <div class="page">
+      <h3>Сотрудники <span class="route">/admin/employees</span></h3>
+      <span class="role">Администратор</span><span class="role">Администратор СТО</span>
+      <p>Список сотрудников: роль, должность, точка. Отправка приглашений новым сотрудникам.</p>
+    </div>
+
+    <div class="page">
+      <h3>График работы <span class="route">/admin/schedule</span> · <span class="route">/admin/schedule/:masterId</span></h3>
+      <span class="role">Администратор</span><span class="role">Администратор СТО</span><span class="role">Мастер (своё расписание)</span>
+      <ul>
+        <li><span class="k">Обзор</span> — таблица на месяц: сотрудники по строкам, дни по столбцам, в ячейке смена или «выходной», в итоге — число смен и часов. Клик по ячейке — правка часов/выходного прямо из таблицы. Печать и сохранение в PDF — через диалог браузера.</li>
+        <li><span class="k">Персональная страница</span> — недельный шаблон мастера плюс исключения по конкретным датам. Мастер видит и правит только своё. По этим данным считаются свободные слоты записи на сайте.</li>
+      </ul>
+    </div>
+
+    <div class="page">
+      <h3>Push-уведомления <span class="route">/admin/push</span></h3>
+      <span class="role">Администратор</span>
+      <p>Конструктор рассылок: заголовок, текст, картинка (загрузка), ссылка перехода, аудитория (все / с картой лояльности / давшие согласие), отправка сейчас или еженедельно по расписанию. Плюс счётчики подписчиков по сегментам, история рассылок и предпросмотр карточки уведомления.</p>
+    </div>
+  </section>
+
+  <!-- ================= Кабинет менеджера ================= -->
+  <section id="manager">
+    <h2>Кабинет менеджера по подбору <span class="tag">/manager</span></h2>
+    <p class="section-lead">
+      Добавлено 2026-09-01, Этап 1 из 3-этапного плана (клиенты/подборы/чат/аналитика — Этап 2-3, не реализованы).
+      Вход тот же, что и у остальных ролей — новое значение <code>role='manager'</code> в <code>admin_users</code>, отдельной системы авторизации нет.
+    </p>
+    <div class="page">
+      <h3>Главное правило — данные 1С защищены от менеджера физически, не только правами</h3>
+      <p>Всё, что пишет 1С (<code>price</code>, <code>stock</code>, <code>sku</code>, <code>title</code>, <code>brand</code>, <code>category_slug</code>), живёт в <code>products</code> — это единственная таблица, в которую пишет <code>import_1c_odata.mjs</code>. Всё, что редактирует менеджер (описание, фото, характеристики, OEM, аналоги, комментарий) — в отдельных таблицах <code>product_manual_data</code> / <code>product_images</code>, привязанных по <code>product_id</code>. У <code>PATCH /api/manager/products/:id</code> нет доступа к колонкам 1С даже в теории — их просто нет в списке разрешённых полей (whitelist, не blacklist). 1С может синхронизироваться хоть раз в минуту — работу менеджера это никогда не заденет.</p>
+    </div>
+    <div class="page">
+      <h3>Что есть</h3>
+      <ul>
+        <li>Поиск по каталогу: артикул, название, бренд, категория, вручную добавленные OEM.</li>
+        <li>Поиск «по автомобилю» — ввод VIN (тот же декодер, что на публичном сайте) → фильтр каталога по <code>product_fitment</code>.</li>
+        <li>Карточка товара: галерея фото (загрузка нескольких файлов, drag&drop, главное фото, удаление), описание (свой мини-редактор — жирный/курсив/заголовок/списки/ссылки, санитайзится на сервере по белому списку тегов перед сохранением), характеристики (параметр/значение, порядок), OEM-номера, совместимость (использует тот же <code>product_fitment</code>, что и RAVENOL-подбор и <code>/admin/fitment</code> — новая запись от менеджера = <code>confidence: certain</code>, ничем не отличается от одобренной автоматом), аналоги (ручная связь товар↔товар), комментарий менеджера (не публичный), история изменений (<code>product_change_log</code>, только запись, ничего не удаляется).</li>
+        <li>Источник поля виден в интерфейсе — «Источник: 1С» на цене/названии/артикуле, «Изменено менеджером Ивановым» на ручных полях.</li>
+        <li>Реальный остаток по количеству (не только 🟢/🟡/🔵) — берётся из <code>product_stock_by_warehouse</code> (та же таблица, что у подбора масла), а не только из бакета <code>products.stock</code>.</li>
+      </ul>
+    </div>
+    <div class="page">
+      <h3>Чего нет (сознательно, Этап 2-3 по плану)</h3>
+      <ul>
+        <li>Клиенты, «Подбор для клиента» (несколько вариантов, отправка ссылки клиенту, статусы) — таблиц <code>manager_selections</code>/<code>manager_selection_items</code> нет.</li>
+        <li>Уведомления (push/внутри кабинета), чат с клиентом, аналитика конверсии, AI-помощник.</li>
+        <li>Полноценный drag-and-drop порядок фото (сейчас — кнопки вверх/вниз) и полноценный rich-text (нет таблиц в редакторе описания, только базовое форматирование).</li>
+      </ul>
+    </div>
+    <table class="spec">
+      <tr><td>API</td><td><code>/api/manager/*</code> — products (list/get/patch), products/:id/images (post/patch/delete), products/:id/fitment (post/delete), products/:id/history, dashboard. Гейт: <code>requireRole('admin','manager')</code>.</td></tr>
+      <tr><td>Таблицы</td><td><code>product_manual_data</code>, <code>product_images</code>, <code>product_change_log</code> — все новые, ничего существующее не менялось кроме <code>admin_users</code>' role-CHECK (добавлено значение <code>manager</code>) и <code>product_fitment</code> (добавлена колонка <code>confidence</code>, задним числом проставлена 'certain' всем существующим строкам).</td></tr>
+    </table>
+  </section>
+
+  <!-- ================= СТО ================= -->
+  <section id="sto">
+    <h2>Приложение СТО <span class="tag">sto.komissarovka.ru</span></h2>
+    <p class="section-lead">Отдельный облегчённый интерфейс для персонала точек. Вход тот же, что в админ-панели.</p>
+
+    <div class="page">
+      <h3>Вход <span class="route">/login</span></h3>
+      <p>По логину и паролю сотрудника.</p>
+    </div>
+    <div class="page">
+      <h3>Записи <span class="route">/</span></h3>
+      <p>Тот же календарь записей, что и в админ-панели (создание, перенос, смена мастера, статусы, чат с клиентом).</p>
+    </div>
+    <div class="page">
+      <h3>Настройки <span class="route">/settings</span></h3>
+      <p>Профиль и настройки точек. Раздела «Сайт» и платёжных реквизитов здесь нет.</p>
+    </div>
+    <div class="page">
+      <h3>Сотрудники и график <span class="route">/employees</span> · <span class="route">/schedule</span> · <span class="route">/schedule/:masterId</span></h3>
+      <p>Те же разделы, что и в админ-панели.</p>
+    </div>
+  </section>
+
+  <!-- ================= СКВОЗНЫЕ ================= -->
+  <section id="cross">
+    <h2>Сквозные механизмы</h2>
+    <p class="section-lead">Работают на всех страницах витрины.</p>
+
+    <div class="page">
+      <h3>Шапка и подвал</h3>
+      <p>Шапка: логотип, меню разделов, поиск, корзина, вход/кабинет. Подвал: контакты, соцсети, служебные ссылки (телефон и соцсети подставляются из настроек сайта).</p>
+    </div>
+
+    <div class="page">
+      <h3>Ассистент «Спорт-авто»</h3>
+      <p>Плавающий чат-виджет. Распознаёт тип запроса — статус заказа по номеру, подбор запчасти, выбор масла, запись на сервис, описание симптома — и отвечает реальными данными из каталога, услуг и заказов. Цену и наличие не выдумывает: подставляет из системы.</p>
+    </div>
+
+    <div class="page">
+      <h3>Вход клиента</h3>
+      <p>По одноразовому коду на e-mail. После первого входа — короткая анкета «О себе» с чекбоксом согласия на маркетинг (по умолчанию включён; отключается в настройках кабинета).</p>
+    </div>
+
+    <div class="page">
+      <h3>Избранное и корзина</h3>
+      <p>Избранное привязано к аккаунту и синхронизируется между устройствами. Корзина хранится в браузере.</p>
+    </div>
+
+    <div class="page">
+      <h3>Установка приложения (PWA)</h3>
+      <p>Сайт можно установить как приложение. На Android/Chrome показывается баннер «Установить» (скрывается на 14 дней после закрытия). На iOS баннер не показывается — установка там только вручную из меню браузера.</p>
+    </div>
+
+    <div class="page">
+      <h3>Push-уведомления</h3>
+      <p>Клиент подписывается в настройках кабинета. Приходят: ответы по записи в сервис и маркетинговые рассылки. Сотрудники отдельно подписываются в своём профиле — им приходит уведомление о новом сообщении в чате записи.</p>
+    </div>
+  </section>
+
+  <!-- ================= ДАННЫЕ ================= -->
+  <section id="data">
+    <h2>Данные и уведомления</h2>
+    <p class="section-lead">Кратко, откуда что берётся — без внутренней кухни.</p>
+
+    <div class="page">
+      <h3>Каталог</h3>
+      <p>Товары, цены и остатки синхронизируются с 1С. Товары без цены или категории на сайте не показываются; товары без фото показываются с заглушкой.</p>
+    </div>
+    <div class="page">
+      <h3>Автомобили</h3>
+      <p>Справочник марок и моделей — внешняя актуальная база авторынка РФ. Фото моделей — из открытых источников.</p>
+    </div>
+    <div class="page">
+      <h3>Лояльность</h3>
+      <p>Номер карты и баланс баллов — из складской системы лояльности магазина.</p>
+    </div>
+    <div class="page">
+      <h3>Письма</h3>
+      <p>Код для входа, подтверждение заказа, приём заявки на запись. Отправка подтверждений заказа и записей включается флагами в настройках сайта.</p>
+    </div>
+  </section>
+
+  <!-- ======================================================= -->
+  <!-- ================= ТЕХНИЧЕСКАЯ ЧАСТЬ ==================== -->
+  <!-- ======================================================= -->
+
+  <section id="stack">
+    <h2>Стек и хостинг <span class="tag">инфраструктура</span></h2>
+    <p class="section-lead">Один VPS. Фронтенд — статическая сборка за nginx, бэкенд — Node-процесс на localhost за тем же nginx по <code>/api/*</code>.</p>
+    <table class="spec">
+      <tr><td>Фронтенд</td><td>React + TypeScript + Vite + Tailwind, react-router, zustand. Один SPA-бандл обслуживает витрину, раздел <code>/admin</code> и хост <code>sto.</code> (ветвление по домену).</td></tr>
+      <tr><td>Бэкенд</td><td>Node.js + Express. Ключевые пакеты: <code>pg</code> (PostgreSQL), <code>nodemailer</code> (почта), <code>web-push</code> (push), <code>multer</code> (загрузка файлов), <code>cookie-parser</code>, <code>dotenv</code>.</td></tr>
+      <tr><td>База данных</td><td>PostgreSQL, база <code>sportavto35</code>, только локальный доступ.</td></tr>
+      <tr><td>Веб-сервер</td><td>nginx + сертификаты Let's Encrypt с авто-продлением. Хосты: <code>avto.komissarovka.ru</code> (магазин + админка), <code>sto.komissarovka.ru</code> (приложение СТО).</td></tr>
+      <tr><td>Загруженные файлы</td><td>Картинки рассылок и вложения чатов пишутся вне каталога сборки и отдаются nginx напрямую — переживают выкладку и доступны сразу.</td></tr>
+      <tr><td>Выкладка</td><td><code>deploy.sh</code>: пересборка фронта → выкладка в docroot → перезагрузка nginx.</td></tr>
+    </table>
+  </section>
+
+  <section id="services">
+    <h2>Сервисы и фоновые задачи</h2>
+    <table class="spec">
+      <tr><td>sport-avto35-api</td><td>Бэкенд API. Слушает <code>127.0.0.1:4000</code>, наружу — только через nginx по <code>/api/*</code>.</td></tr>
+      <tr><td>onec-tunnel</td><td>Постоянный SSH-туннель из VPS в офисную сеть к серверу 1С. Только чтение.</td></tr>
+      <tr><td>cron · каждые 20 мин</td><td>Синхронизация карт лояльности и баланса баллов из складской базы магазина.</td></tr>
+      <tr><td>cron · каждые 15 мин</td><td>Отправка запланированных (еженедельных) push-рассылок в пределах окна их времени.</td></tr>
+      <tr><td>Обновление каталога из 1С</td><td>Товары, цены, остатки. Запускается скриптом вручную (не по расписанию), занимает ~10–15 мин. Товары из 1С и добавленные вручную не пересекаются.</td></tr>
+      <tr><td>Сертификаты</td><td>Автопродление Let's Encrypt (системный таймер certbot).</td></tr>
+    </table>
+  </section>
+
+  <section id="authz">
+    <h2>Аутентификация и роли</h2>
+    <table class="spec">
+      <tr><td>Клиент</td><td>Одноразовый код на e-mail → cookie-сессия <code>sa_session</code> (httpOnly, хранится в БД, с TTL). Выход удаляет сессию.</td></tr>
+      <tr><td>Персонал</td><td>Логин и пароль → cookie-сессия <code>sa_admin_session</code>. Нового сотрудника заводят по ссылке-приглашению. Роли: <span class="k">admin</span>, <span class="k">call_center</span>, <span class="k">sto_admin</span>, <span class="k">master</span>. Часть операций (товары, заказы, контент, платёжные реквизиты, рассылки) — только <span class="k">admin</span>.</td></tr>
+      <tr><td>1С</td><td>Отдельная служебная учётка (Basic Auth) только для <code>/api/1c</code> — это машинный доступ, не браузерная сессия.</td></tr>
+      <tr><td>ЮKassa webhook</td><td>Тело уведомления не подписано, поэтому статус платежа всегда перепроверяется отдельным запросом к ЮKassa по id платежа.</td></tr>
+      <tr><td>Секреты</td><td>SMTP, строка подключения к БД, доступ к 1С и учётка 1С-API, реквизиты ЮKassa, логин админки, ключи VAPID — в <code>server/.env</code> и <code>server/secrets/</code> на VPS. В репозиторий не попадают.</td></tr>
+    </table>
+  </section>
+
+  <section id="db">
+    <h2>База данных <span class="tag">PostgreSQL</span></h2>
+    <p class="section-lead">Основные таблицы по группам.</p>
+    <table class="spec">
+      <tr><td>Пользователи</td><td><code>users</code>, <code>sessions</code>, <code>otp_codes</code></td></tr>
+      <tr><td>Персонал</td><td><code>admin_users</code>, <code>admin_sessions</code>, <code>master_services</code></td></tr>
+      <tr><td>Каталог</td><td><code>categories</code>, <code>products</code>, <code>product_fitment</code> (с <code>confidence</code> — certain/questionable, добавлено 2026-09-01), <code>reviews</code>, <code>fitment_suggestions</code>, <code>product_oil_specs</code>, <code>product_manufacturer_specs</code>, <code>oem_approval_codes</code>, <code>ravenol_fitment_raw</code>, <code>product_stock_by_warehouse</code> (реальные остатки 1С по складам, с резервом)</td></tr>
+      <tr><td>Синхронизация 1С</td><td><code>onec_sync_log</code> — история запусков импорта (cron каждые 15 мин + ручной запуск из админки), статус/счётчики/ошибки</td></tr>
+      <tr><td>Кабинет менеджера</td><td><code>product_manual_data</code>, <code>product_images</code>, <code>product_change_log</code> — см. раздел «Кабинет менеджера» выше про разделение с данными 1С</td></tr>
+      <tr><td>Заказы</td><td><code>orders</code>, <code>order_items</code>, <code>onec_export_queue</code></td></tr>
+      <tr><td>Записи в сервис</td><td><code>bookings</code>, <code>booking_notes</code> (внутренние), <code>booking_messages</code> (чат с клиентом), <code>booking_events</code> (журнал изменений)</td></tr>
+      <tr><td>Расписания</td><td><code>master_schedules</code>, <code>schedule_history</code>, <code>schedule_templates</code>, <code>schedule_holidays</code>, <code>day_off_requests</code>, <code>shift_swap_requests</code></td></tr>
+      <tr><td>Сервис и бонусы</td><td><code>service_types</code>, <code>service_history</code>, <code>bonus_transactions</code>, <code>loyalty_cards</code></td></tr>
+      <tr><td>Контент и настройки</td><td><code>articles</code>, <code>offers</code>, <code>site_settings</code>, <code>shops</code></td></tr>
+      <tr><td>Push</td><td><code>push_subscriptions</code> (клиенты), <code>admin_push_subscriptions</code> (персонал), <code>push_campaigns</code></td></tr>
+      <tr><td>Кеши/справочники</td><td><code>vin_decode_cache</code></td></tr>
+    </table>
+  </section>
+
+  <section id="integrations">
+    <h2>Интеграции</h2>
+    <table class="spec">
+      <tr><td>1С:УТ11 (OData)</td><td><b>Автоматически, каждые 15 мин</b> (cron, <code>scripts/import_1c_odata.mjs</code> — раньше запускался только вручную), через постоянный туннель в офисную сеть (<code>onec-tunnel.service</code>). Только чтение. Отдаёт: каталог, цены по точкам, остатки <b>по каждому реальному складу отдельно</b> (с учётом резерва — доступный = баланс минус резерв), связку телефон→контрагент, баланс бонусов. Блокировка от параллельного запуска (advisory lock), не затирает каталог при подозрительно урезанном ответе 1С (сравнение с последним удачным запуском), история запусков — <code>onec_sync_log</code>, видна в «Настройки → Синхронизация с 1С».</td></tr>
+      <tr><td>1С — карты лояльности</td><td>Отдельная складская база без OData. Номер карты и баллы забираются фоновой задачей каждые 20 мин.</td></tr>
+      <tr><td>1С — заказы с сайта</td><td>1С сама забирает заказы через <code>/api/1c</code> (pull, служебная учётка) и подтверждает получение. Плюс очередь <code>onec_export_queue</code> на списание остатков при переводе заказа в работу.</td></tr>
+      <tr><td>ЮKassa</td><td>Оплата заказов: создание платежа с redirect + webhook о результате. Включается и настраивается в разделе «Настройки → Сайт».</td></tr>
+      <tr><td>SMTP</td><td>mail.sportavto35.ru. Письма: код входа, подтверждение заказа, приём заявки на запись.</td></tr>
+      <tr><td>Web Push (VAPID)</td><td>Уведомления клиентам (ответы по записи, рассылки) и персоналу (сообщения в чате записи).</td></tr>
+      <tr><td>Справочник авто</td><td>Внешняя актуальная база авторынка РФ — марки и модели. VIN — цепочка из 5 источников (1С свои клиенты → кэш → NHTSA → vin-01.ru → RAVENOL авторизованный декодер), с WMI-таблицей как последним резервом. Фото — сначала своя база RAVENOL (по модели точно, у них же и подбор масла), иначе Wikidata/Commons — все внешние запросы теперь с настоящим User-Agent (Wikimedia иначе агрессивно режет анонимные запросы — было тихой причиной пропадающих фото, 2026-09-01), плюс второй проход поиска по Wikidata без суффикса поколения ("X-Trail II" → "X-Trail") и без нашей служебной приписки к марке ("Lada (ВАЗ)" → "Lada") — обе формы наш каталог использует, а внешние базы нет.</td></tr>
+      <tr><td>RAVENOL (podbor/shop.ravenol.ru)</td><td>Официально разрешённый доступ (см. лимиты ниже), свой аккаунт в <code>server/secrets/ravenol_account.txt</code>. Используется трижды: (1) свежий скрейп их каталога подбора масла → <code>ravenol_fitment_raw</code>, база для сопоставления OEM-допусков; (2) фото марки/модели напрямую по их же данным, без лишних запросов к ним; (3) их собственный авторизованный VIN-декодер (<code>server/src/ravenolVinDecoder.js</code>) как ещё один резервный источник в цепочке декодирования VIN.</td></tr>
+    </table>
+  </section>
+
+  <section id="api">
+    <h2>Справочник API <span class="tag">/api/*</span></h2>
+    <p class="section-lead">Все маршруты бэкенда, сгруппированы по префиксу. «Кто» — какой доступ требуется. Красным — операции только для роли <span class="k">admin</span>.</p>
+
+    <div class="api-group">
+      <h3>Публичное API <span class="base">/api</span></h3>
+      <p class="desc">Без авторизации — данные витрины.</p>
+      <div class="ep"><span class="m get">GET</span><span class="path">/api/health</span><span class="who">открытый</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/api/articles</span><span class="who">открытый</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/api/articles/:slug</span><span class="who">открытый</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/api/offers</span><span class="who">открытый</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/api/categories</span><span class="who">открытый</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/api/categories/:slug</span><span class="who">открытый</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/api/products</span><span class="who">фильтры, сортировка, страницы</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/api/products/:id</span><span class="who">открытый</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/api/products/:id/reviews</span><span class="who">открытый</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/api/products/:id/recommended</span><span class="who">открытый</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/api/search</span><span class="who">открытый</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/api/settings</span><span class="who">только публичные поля</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/api/shops</span><span class="who">открытый</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/api/shops/:id</span><span class="who">открытый</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/api/shops/:id/product-availability/:productId</span><span class="who">открытый</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/api/services</span><span class="who">открытый</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/api/services/:slug</span><span class="who">открытый</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/api/services/:serviceId/slots</span><span class="who">свободные слоты на дату</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/api/push/vapid-public-key</span><span class="who">открытый</span></div>
+    </div>
+
+    <div class="api-group">
+      <h3>Справочник авто <span class="base">/api/vehicle-catalog</span></h3>
+      <p class="desc">Без авторизации. Марки, модели, фото, разбор VIN, подбор комплекта масла.</p>
+      <div class="ep"><span class="m get">GET</span><span class="path">/makes</span><span class="who">список марок</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/models</span><span class="who">модели по марке</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/photo</span><span class="who">фото модели — сначала своя база RAVENOL (модель-точно), затем Wikidata</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/decode-vin/:vin</span><span class="who">разбор VIN — 1С(свои клиенты) → кэш → NHTSA → vin-01.ru → RAVENOL (авторизованный декодер, свой аккаунт) → WMI-таблица. Марка/модель/год от 1С — в приоритете (реальные данные клиента), но у 1С никогда нет двигателя — если его нет, отдельно доспрашиваем RAVENOL и дополняем (не перезаписываем) результат; при повторном запросе того же VIN уже не ходит к RAVENOL повторно, берёт из своего кэша</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/oil-kit</span><span class="who"><code>?vin=</code> или <code>?make=&amp;model=</code>, <code>&amp;volume=</code> — подбор реального комплекта масла (см. «Подбор масла» ниже)</span></div>
+    </div>
+
+    <div class="api-group">
+      <h3>Авторизация клиента <span class="base">/api/auth</span></h3>
+      <p class="desc">Вход по коду из письма, cookie-сессия <code>sa_session</code>.</p>
+      <div class="ep"><span class="m post">POST</span><span class="path">/request-code</span><span class="who">запрос кода на e-mail</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/verify-code</span><span class="who">проверка кода, вход</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/me</span><span class="who">текущий пользователь</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/logout</span><span class="who">выход</span></div>
+      <div class="ep"><span class="m patch">PATCH</span><span class="path">/profile</span><span class="who">клиент</span></div>
+    </div>
+
+    <div class="api-group">
+      <h3>Личный кабинет <span class="base">/api/account</span></h3>
+      <p class="desc">Всё требует клиентскую сессию. Данные строго свои.</p>
+      <div class="ep"><span class="m get">GET</span><span class="path">/vehicles</span><span class="who">клиент</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/vehicles/:id</span><span class="who">клиент</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/vehicles</span><span class="who">клиент</span></div>
+      <div class="ep"><span class="m delete">DEL</span><span class="path">/vehicles/:id</span><span class="who">клиент</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/orders</span><span class="who">клиент</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/orders/:idOrNumber</span><span class="who">клиент</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/orders</span><span class="who">оформление заказа</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/orders/:id/pay</span><span class="who">создание платежа</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/bookings</span><span class="who">клиент</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/bookings/:id</span><span class="who">клиент</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/bookings/:id/messages</span><span class="who">чат</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/bookings/:id/messages</span><span class="who">чат</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/bookings/:id/upload</span><span class="who">вложение в чат</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/bookings</span><span class="who">запись на сервис</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/favorites</span><span class="who">клиент</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/favorites/:productId</span><span class="who">клиент</span></div>
+      <div class="ep"><span class="m delete">DEL</span><span class="path">/favorites/:productId</span><span class="who">клиент</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/reviews</span><span class="who">отзыв на товар</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/service-history</span><span class="who">клиент</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/bonuses/balance</span><span class="who">клиент</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/bonuses/history</span><span class="who">клиент</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/loyalty-card</span><span class="who">карта + штрих-код/QR</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/push/subscribe</span><span class="who">клиент</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/push/unsubscribe</span><span class="who">клиент</span></div>
+    </div>
+
+    <div class="api-group">
+      <h3>Авторизация персонала <span class="base">/api/admin</span></h3>
+      <p class="desc">Логин/пароль, cookie-сессия <code>sa_admin_session</code>.</p>
+      <div class="ep"><span class="m post">POST</span><span class="path">/login</span><span class="who">вход</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/me</span><span class="who">текущий сотрудник</span></div>
+      <div class="ep"><span class="m patch">PATCH</span><span class="path">/me</span><span class="who">свой профиль/пароль</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/invite/:token</span><span class="who">проверка приглашения</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/invite/:token/accept</span><span class="who">принять приглашение</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/logout</span><span class="who">выход</span></div>
+    </div>
+
+    <div class="api-group">
+      <h3>Админ-панель <span class="base">/api/admin</span></h3>
+      <p class="desc">Требует сессию персонала. Отмеченное красным — только роль admin.</p>
+      <div class="ep"><span class="m post">POST</span><span class="path">/upload-image</span><span class="who admin-only">admin</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/products</span><span class="who">персонал</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/products</span><span class="who admin-only">admin</span></div>
+      <div class="ep"><span class="m patch">PATCH</span><span class="path">/products/:id</span><span class="who admin-only">admin</span></div>
+      <div class="ep"><span class="m delete">DEL</span><span class="path">/products/:id</span><span class="who admin-only">admin</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/fitment</span><span class="who admin-only">admin</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/fitment</span><span class="who admin-only">admin</span></div>
+      <div class="ep"><span class="m delete">DEL</span><span class="path">/fitment/:id</span><span class="who admin-only">admin</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/fitment-suggestions</span><span class="who admin-only">admin</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/fitment-suggestions/:id/approve</span><span class="who admin-only">admin</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/fitment-suggestions/:id/reject</span><span class="who admin-only">admin</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/orders</span><span class="who">персонал</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/orders/:id</span><span class="who">персонал</span></div>
+      <div class="ep"><span class="m patch">PATCH</span><span class="path">/orders/:id</span><span class="who admin-only">admin</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/bookings</span><span class="who">персонал (по своей точке)</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/bookings</span><span class="who">персонал</span></div>
+      <div class="ep"><span class="m patch">PATCH</span><span class="path">/bookings/:id</span><span class="who">статус/перенос/мастер/длительность</span></div>
+      <div class="ep"><span class="m delete">DEL</span><span class="path">/bookings/:id</span><span class="who">персонал</span></div>
+      <div class="ep"><span class="m patch">PATCH</span><span class="path">/bookings/:id/vehicle</span><span class="who">персонал</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/bookings/:id/messages</span><span class="who">чат с клиентом</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/bookings/:id/messages</span><span class="who">чат с клиентом</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/bookings/:id/upload</span><span class="who">вложение в чат</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/bookings/:id/notes</span><span class="who">внутренние заметки</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/bookings/:id/notes</span><span class="who">внутренние заметки</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/clients/:userId/stats</span><span class="who">персонал</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/clients/:userId/history</span><span class="who">персонал</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/articles</span><span class="who">персонал</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/articles</span><span class="who admin-only">admin</span></div>
+      <div class="ep"><span class="m patch">PATCH</span><span class="path">/articles/:id</span><span class="who admin-only">admin</span></div>
+      <div class="ep"><span class="m delete">DEL</span><span class="path">/articles/:id</span><span class="who admin-only">admin</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/offers</span><span class="who">персонал</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/offers</span><span class="who admin-only">admin</span></div>
+      <div class="ep"><span class="m patch">PATCH</span><span class="path">/offers/:id</span><span class="who admin-only">admin</span></div>
+      <div class="ep"><span class="m delete">DEL</span><span class="path">/offers/:id</span><span class="who admin-only">admin</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/settings</span><span class="who">персонал</span></div>
+      <div class="ep"><span class="m patch">PATCH</span><span class="path">/settings</span><span class="who">сайт — admin; точки — admin/sto_admin</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/shops</span><span class="who">персонал</span></div>
+      <div class="ep"><span class="m patch">PATCH</span><span class="path">/shops/:id</span><span class="who">admin / sto_admin (своя точка)</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/onec-sync/status</span><span class="who admin-only">admin</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/onec-sync/run</span><span class="who admin-only">admin — ручной запуск синхронизации (та же <code>runImport()</code>, что и cron)</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/warehouses</span><span class="who admin-only">admin — все реальные склады 1С с остатками по нашему каталогу</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/categories</span><span class="who">персонал</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/push/subscribe</span><span class="who">персонал (личная подписка)</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/push/unsubscribe</span><span class="who">персонал</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/push/subscriber-counts</span><span class="who admin-only">admin</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/push/campaigns</span><span class="who admin-only">admin</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/push/campaigns</span><span class="who admin-only">admin</span></div>
+      <div class="ep"><span class="m patch">PATCH</span><span class="path">/push/campaigns/:id</span><span class="who admin-only">admin</span></div>
+      <div class="ep"><span class="m delete">DEL</span><span class="path">/push/campaigns/:id</span><span class="who admin-only">admin</span></div>
+    </div>
+
+    <div class="api-group">
+      <h3>Сотрудники <span class="base">/api/admin/employees</span></h3>
+      <p class="desc">Управление персоналом и услугами мастеров.</p>
+      <div class="ep"><span class="m get">GET</span><span class="path">/</span><span class="who">персонал</span></div>
+      <div class="ep"><span class="m patch">PATCH</span><span class="path">/reorder</span><span class="who">admin / sto_admin</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/</span><span class="who">admin / sto_admin</span></div>
+      <div class="ep"><span class="m patch">PATCH</span><span class="path">/:id</span><span class="who">admin / sto_admin</span></div>
+      <div class="ep"><span class="m delete">DEL</span><span class="path">/:id</span><span class="who">admin / sto_admin</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/:id/invite</span><span class="who">admin / sto_admin</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/:id/services</span><span class="who">персонал</span></div>
+      <div class="ep"><span class="m put">PUT</span><span class="path">/:id/services</span><span class="who">admin / sto_admin</span></div>
+    </div>
+
+    <div class="api-group">
+      <h3>Расписания <span class="base">/api/admin/schedules</span></h3>
+      <p class="desc">Недельные шаблоны, исключения по датам, праздники, запросы выходных и обмены сменами.</p>
+      <div class="ep"><span class="m get">GET</span><span class="path">/templates</span><span class="who">персонал</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/templates</span><span class="who">admin / sto_admin</span></div>
+      <div class="ep"><span class="m delete">DEL</span><span class="path">/templates/:id</span><span class="who">admin / sto_admin</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/holidays</span><span class="who">персонал</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/holidays</span><span class="who">admin / sto_admin</span></div>
+      <div class="ep"><span class="m delete">DEL</span><span class="path">/holidays/:id</span><span class="who">admin / sto_admin</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/day-off-requests</span><span class="who">персонал</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/day-off-requests</span><span class="who">мастер</span></div>
+      <div class="ep"><span class="m patch">PATCH</span><span class="path">/day-off-requests/:id</span><span class="who">admin / sto_admin</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/swap-requests</span><span class="who">персонал</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/swap-requests</span><span class="who">мастер</span></div>
+      <div class="ep"><span class="m patch">PATCH</span><span class="path">/swap-requests/:id</span><span class="who">admin / sto_admin</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/range</span><span class="who">персонал</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/:masterId</span><span class="who">персонал / сам мастер</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/:masterId/history</span><span class="who">персонал</span></div>
+      <div class="ep"><span class="m put">PUT</span><span class="path">/:masterId/weekly</span><span class="who">admin / sto_admin / сам мастер</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/:masterId/overrides</span><span class="who">admin / sto_admin / сам мастер</span></div>
+      <div class="ep"><span class="m delete">DEL</span><span class="path">/:masterId/overrides/:date</span><span class="who">admin / sto_admin / сам мастер</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/:masterId/notify</span><span class="who">admin / sto_admin</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/:masterId/move</span><span class="who">admin / sto_admin</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/:masterId/copy</span><span class="who">admin / sto_admin</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/bulk-assign</span><span class="who">admin / sto_admin</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/bulk-delete</span><span class="who">admin / sto_admin</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/publish</span><span class="who">admin / sto_admin</span></div>
+    </div>
+
+    <div class="api-group">
+      <h3>Кабинет менеджера <span class="base">/api/manager</span></h3>
+      <p class="desc">Требует сессию персонала с ролью admin или manager. Отдельной авторизации нет — тот же <code>/api/admin/login</code>.</p>
+      <div class="ep"><span class="m get">GET</span><span class="path">/products</span><span class="who">manager — поиск: q / vehicleMake / vehicleModel</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/products/:id</span><span class="who">manager — 1С-поля + ручные + фото + совместимость + аналоги</span></div>
+      <div class="ep"><span class="m patch">PATCH</span><span class="path">/products/:id</span><span class="who">manager — только ручные поля, whitelist, без доступа к цене/остатку</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/products/:id/images</span><span class="who">manager — до 20 файлов, JPG/PNG/WEBP</span></div>
+      <div class="ep"><span class="m patch">PATCH</span><span class="path">/products/:id/images/:imageId</span><span class="who">manager — isPrimary / sortOrder</span></div>
+      <div class="ep"><span class="m delete">DEL</span><span class="path">/products/:id/images/:imageId</span><span class="who">manager</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/products/:id/fitment</span><span class="who">manager — пишет в тот же product_fitment, confidence='certain'</span></div>
+      <div class="ep"><span class="m delete">DEL</span><span class="path">/products/:id/fitment/:fitmentId</span><span class="who">manager</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/products/:id/history</span><span class="who">manager — product_change_log, только чтение</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/dashboard</span><span class="who">manager — последние изменения этого менеджера</span></div>
+    </div>
+
+    <div class="api-group">
+      <h3>Интеграция с 1С <span class="base">/api/1c</span></h3>
+      <p class="desc">Служебная Basic-auth учётка. 1С сама забирает заказы с сайта.</p>
+      <div class="ep"><span class="m get">GET</span><span class="path">/orders</span><span class="who">?unsynced=true — только неподтверждённые</span></div>
+      <div class="ep"><span class="m get">GET</span><span class="path">/orders/:idOrNumber</span><span class="who">один заказ</span></div>
+      <div class="ep"><span class="m post">POST</span><span class="path">/orders/:idOrNumber/ack</span><span class="who">1С подтверждает получение</span></div>
+      <div class="ep"><span class="m patch">PATCH</span><span class="path">/orders/:idOrNumber</span><span class="who">1С обновляет статус</span></div>
+    </div>
+
+    <div class="api-group">
+      <h3>Платежи <span class="base">/api/payments</span></h3>
+      <p class="desc">Приём уведомлений платёжного шлюза.</p>
+      <div class="ep"><span class="m post">POST</span><span class="path">/yookassa/webhook</span><span class="who">ЮKassa; статус перепроверяется запросом к ЮKassa</span></div>
+    </div>
+  </section>
+
+  <section id="statuses">
+    <h2>Модели статусов</h2>
+    <p class="section-lead">Через какие состояния проходят заказы, оплата, записи и очередь выгрузки.</p>
+    <table class="spec">
+      <tr><td>Заказ</td><td><code>new</code> → <code>processing</code> (принят в работу) → <code>ready</code> (готов к выдаче) → <code>shipped</code> (передан в доставку) → <code>completed</code>. Отдельно — <code>cancelled</code>. Успешная онлайн-оплата сама переводит <code>new</code> → <code>processing</code>.</td></tr>
+      <tr><td>Оплата заказа</td><td><code>unpaid</code> (по умолчанию — оплата офлайн при получении) · <code>pending</code> (платёж в ЮKassa создан, клиент не завершил) · <code>paid</code> · <code>failed</code> (платёж отменён). В <code>paid</code> переводит только webhook.</td></tr>
+      <tr><td>Запись в сервис</td><td>Новая создаётся как <code>pending</code> (ожидает подтверждения). Дальше вручную: <code>confirmed</code> · <code>arrived</code> (пришёл) · <code>no_show</code> (не пришёл) · <code>completed</code> · <code>cancelled</code>.</td></tr>
+      <tr><td>Очередь выгрузки в 1С</td><td><code>onec_export_queue</code>: <code>pending</code> → <code>sent</code> / <code>failed</code>. Заполняется при переводе заказа в работу (списание остатков); драйнер-воркер пока не реализован.</td></tr>
+      <tr><td>Расписание мастера</td><td><code>draft</code> / <code>published</code>. На слоты записи влияет только опубликованное.</td></tr>
+      <tr><td>Запросы выходных / обмена сменами</td><td><code>pending</code> → <code>approved</code> / <code>rejected</code> (обмен также <code>accepted</code> / <code>declined</code> вторым мастером).</td></tr>
+      <tr><td>Кандидаты совместимости</td><td><code>fitment_suggestions</code>: <code>pending</code> → <code>approved</code> / <code>rejected</code> (модерация на странице проверки).</td></tr>
+    </table>
+  </section>
+
+  <section id="notifications">
+    <h2>Уведомления — что чем триггерится</h2>
+    <table class="spec">
+      <tr><td>E-mail · код входа</td><td>Запрос кода на странице входа клиента.</td></tr>
+      <tr><td>E-mail · заказ принят</td><td>Оформление заказа. Отправка включается флагом в «Настройки → Сайт».</td></tr>
+      <tr><td>E-mail · заявка на запись принята</td><td>Создание записи (клиентом или сотрудником). Отправка включается флагом в настройках сайта. Для телефонных записей без e-mail не шлётся.</td></tr>
+      <tr><td>Push клиенту</td><td>Сообщение от сервиса в чате записи; маркетинговая рассылка из конструктора. Нужна подписка в настройках кабинета.</td></tr>
+      <tr><td>Push сотруднику</td><td>Новое сообщение клиента в чате записи — приходит admin, администратору своей точки и назначенному мастеру. Колцентру не шлётся. Нужна личная подписка в профиле.</td></tr>
+      <tr><td>Рассылки по расписанию</td><td>Еженедельные кампании — фоновая задача каждые 15 минут в пределах окна времени кампании, с защитой от повторной отправки в тот же день.</td></tr>
+    </table>
+  </section>
+
+  <section id="ops">
+    <h2>Окружение и эксплуатация</h2>
+
+    <div class="page">
+      <h3>Переменные окружения <span class="route">server/.env</span></h3>
+      <p>Имена ключей: <code>DATABASE_URL</code>, <code>PORT</code>, <code>SESSION_SECRET</code>, <code>SMTP_HOST</code>, <code>SMTP_PORT</code>, <code>SMTP_USER</code>, <code>SMTP_PASS</code>, <code>VAPID_PUBLIC_KEY</code>, <code>VAPID_PRIVATE_KEY</code>, <code>VAPID_CONTACT_EMAIL</code>, <code>ONEC_ORDERS_API_USER</code>, <code>ONEC_ORDERS_API_PASS</code>.</p>
+      <p>Реквизиты ЮKassa (<span class="k">shopId</span> и секретный ключ) хранятся не здесь, а в таблице <code>site_settings</code> — задаются через «Настройки → Сайт». Доступ к 1С OData и SSH к офисной сети — в <code>server/secrets/</code>.</p>
+    </div>
+
+    <div class="page">
+      <h3>Логи</h3>
+      <p><code>/var/log/sport-avto35/push.log</code> — фоновая отправка рассылок. <code>/var/log/sport-avto35/sync_loyalty.log</code> — синхронизация карт лояльности. Логи API — через journald сервиса <code>sport-avto35-api</code>.</p>
+    </div>
+
+    <div class="page">
+      <h3>Репозиторий и выкладка</h3>
+      <p>Код в git на VPS (<code>/root/sport-avto35</code>, ветка <code>main</code>). Секреты в <code>.gitignore</code>. Выкладка идёт из рабочего дерева (<code>deploy.sh</code>), коммиты — отдельно и нерегулярно. На данный момент рабочее дерево содержит крупный незакоммиченный объём (см. ниже).</p>
+    </div>
+
+    <div class="page">
+      <h3>PWA / service worker <span class="route">public/sw.js</span></h3>
+      <p>Без кеширования — каждый запрос идёт в сеть, устаревшего контента быть не может. SW нужен для: установки приложения (Chrome/Android требуют активный SW) и приёма push. Формат push: <code>{ title, body, image?, url? }</code>. Клик по уведомлению фокусирует уже открытую вкладку с этим адресом или открывает новую.</p>
+    </div>
+
+    <div class="page">
+      <h3>Индексация</h3>
+      <p><code>robots.txt</code>: сайт открыт для индексации, <code>/admin</code> закрыт, указан <code>sitemap.xml</code>. Этот раздел (<code>/razrab/</code>) отдаётся с <code>noindex, nofollow</code> и из приложения не линкуется.</p>
+    </div>
+  </section>
+
+  <section id="limits">
+    <h2>Известные ограничения и риски</h2>
+    <p class="section-lead">Актуально на дату документа — фиксируем честно, чтобы не терялось.</p>
+    <table class="spec">
+      <tr><td>Резервных копий БД нет</td><td>Ночной бэкап на сервере покрывает только другой проект. Отдельного дампа базы <code>sportavto35</code> сейчас не делается — при потере диска данные не восстановить.</td></tr>
+      <tr><td>Расхождение git и прода</td><td>Крупный объём изменений задеплоен, но не закоммичен (последний коммит — ранее, чем текущее состояние). Риск при потере VPS. Стоит закоммитить bulk-ом.</td></tr>
+      <tr><td>Выгрузка в 1С не завершена</td><td>Списание остатков ставится в очередь <code>onec_export_queue</code>, но воркера, который её разбирает, ещё нет. 1С забирает только сами заказы (pull).</td></tr>
+      <tr><td>Документы в кабинете</td><td>Раздел «Документы» — заглушка. Выгрузка чеков/заказ-нарядов из 1С не сделана.</td></tr>
+      <tr><td>Роль «Колцентр» в /admin</td><td>В основной админ-панели у роли почти пустое меню (только «Настройки»); рабочий инструмент для неё — приложение <code>sto.</code></td></tr>
+      <tr><td>Гарды доступа на части страниц /admin</td><td>Разделы «Сотрудники» и «График» ограничены пунктами меню и проверками на стороне API, но не маршрутом в самом приложении — прямой переход по адресу доступен любой сессии персонала.</td></tr>
+      <tr><td>Статистика по push</td><td>Есть счётчики подписчиков и число успешных отправок; трекинга открытий и кликов нет.</td></tr>
+      <tr><td>Оплата</td><td>ЮKassa подключается опционально; по умолчанию оформление рассчитано на офлайн-оплату при получении.</td></tr>
+      <tr><td>Размещение данных</td><td>Отдельно отслеживается вопрос хостинга персональных данных — см. внутренние заметки по проекту.</td></tr>
+      <tr><td>Соответствие «склад 1С → магазин сайта» не подтверждено бизнесом</td><td>1С хранит остатки по ~670 реальным складам (доставочные машины, поставщики, служебные помещения вперемешку с торговыми залами). Для 3 магазинов сайта подобрано по объёму/названию (<code>server/src/warehouses.js</code>, <code>CUSTOMER_WAREHOUSES</code>) — первый проход, не финальное решение. При этом нашлись ещё 2 реальных розничных склада с заметным остатком («Автомаркет (Школьный)», «СЕВЕРНАЯ Автомаркет»), не входящих ни в один из 3 текущих магазинов сайта — не подключены, пока не ясно, актуальные ли это точки.</td></tr>
+      <tr><td>Подбор масла не проверяет, что двигатель требует именно эту вязкость</td><td>Осознанное решение, не пробел: пробовали сравнение по SAE/ACEA (см. <code>evaluateOilAgainstRequirement</code> в <code>scripts/lib/oilSpecs.mjs</code>) — 274 из 897 ложных срабатываний, единой «правильной» вязкости для двигателя не существует. Подбор идёт только по уже одобренному сопоставлению OEM-допуска (<code>product_fitment.confidence</code>).</td></tr>
+      <tr><td>«Добавить комплект» в подборе масла — пока просто ссылка на товар</td><td>Не кладёт сразу нужное число банок каждого объёма в корзину одним кликом — это отдельная небольшая доработка, если понадобится.</td></tr>
+      <tr><td>Остаток по конкретному магазину в карточке товара — не настоящий</td><td><code>GET /api/shops/:id/product-availability/:productId</code> отдаёт число, посчитанное от последнего символа id товара, а не реальный остаток. Реальные остатки по складам уже есть в <code>product_stock_by_warehouse</code> — этот эндпоинт на них пока не переведён.</td></tr>
+    </table>
+  </section>
+
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">Спорт-авто · внутренний обзор платформы · avto.komissarovka.ru/razrab/status/</div>
+</footer>
+
+</body>
+</html>

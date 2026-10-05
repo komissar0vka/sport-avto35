@@ -1,0 +1,524 @@
+<title>Платформа Спорт-авто</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<style>
+  :root{
+    --ink:#16171c; --ink-soft:#4a4a46; --muted:#726f66;
+    --paper:#f6f4ee; --paper-raised:#ffffff; --paper-dim:#eeebe2;
+    --line:#ddd7c8; --line-soft:#e8e3d6;
+    --accent:#e4002b; --accent-ink:#ffffff; --accent-dim:#fbe3e7;
+    --good:#1f7a4d; --good-bg:#e3f1e9;
+    --warn:#a85a06; --warn-bg:#f7ead0;
+    --crit:#a3121f; --crit-bg:#f6dcdd;
+    --shadow: 0 1px 2px rgba(22,23,28,.04), 0 10px 28px -14px rgba(22,23,28,.18);
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ink:#f1efe6; --ink-soft:#cfccc0; --muted:#9a978c;
+      --paper:#111215; --paper-raised:#18191d; --paper-dim:#1e1f24;
+      --line:#2b2c31; --line-soft:#25262b;
+      --accent:#ff3355; --accent-ink:#141014; --accent-dim:#3a151c;
+      --good:#5bcb8e; --good-bg:#13301f;
+      --warn:#e6a63f; --warn-bg:#3a2a10;
+      --crit:#ff6f6f; --crit-bg:#3a1417;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 14px 32px -16px rgba(0,0,0,.55);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ink:#f1efe6; --ink-soft:#cfccc0; --muted:#9a978c;
+    --paper:#111215; --paper-raised:#18191d; --paper-dim:#1e1f24;
+    --line:#2b2c31; --line-soft:#25262b;
+    --accent:#ff3355; --accent-ink:#141014; --accent-dim:#3a151c;
+    --good:#5bcb8e; --good-bg:#13301f;
+    --warn:#e6a63f; --warn-bg:#3a2a10;
+    --crit:#ff6f6f; --crit-bg:#3a1417;
+    --shadow: 0 1px 2px rgba(0,0,0,.3), 0 14px 32px -16px rgba(0,0,0,.55);
+  }
+
+  *{box-sizing:border-box;}
+  body{
+    margin:0; background:var(--paper); color:var(--ink);
+    font-family:"Golos Text", "Segoe UI", -apple-system, sans-serif;
+    font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{font-family:"Unbounded","Golos Text",sans-serif; text-wrap:balance; margin:0; font-weight:600;}
+  .mono{font-family:"JetBrains Mono", ui-monospace, monospace;}
+  a{color:inherit;}
+  img{display:block; max-width:100%;}
+
+  .wrap{max-width:1120px; margin:0 auto; padding-inline:24px;}
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    position:sticky; top:env(safe-area-inset-top,0px); z-index:20;
+    background:color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .wrap{display:flex; align-items:center; justify-content:space-between; padding-block:14px;}
+  .brandmark{display:flex; align-items:center; gap:10px; font-family:"Unbounded",sans-serif; font-size:14px; font-weight:600; letter-spacing:.01em;}
+  .brandmark .dot{width:9px; height:9px; border-radius:50%; background:var(--accent); flex:none;}
+  .topbar .meta{font-family:"JetBrains Mono",monospace; font-size:12px; color:var(--muted); letter-spacing:.02em;}
+  .topbar .meta span{color:var(--ink-soft);}
+
+  /* ---------- cover ---------- */
+  .cover{padding-block:88px 64px; border-bottom:1px solid var(--line);}
+  .cover .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:"JetBrains Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase;
+    color:var(--accent); margin-bottom:22px;
+  }
+  .cover .eyebrow::before{content:""; width:22px; height:1px; background:var(--accent);}
+  .cover h1{font-size:clamp(34px,5.4vw,58px); line-height:1.05; max-width:16ch;}
+  .cover .lede{
+    margin-top:20px; max-width:56ch; font-size:18px; color:var(--ink-soft);
+  }
+  .cover-meta{
+    margin-top:44px; display:grid; grid-template-columns:repeat(4,1fr); gap:0;
+    border-top:1px solid var(--line);
+  }
+  .cover-meta div{padding:16px 18px 0 0; border-left:1px solid var(--line); padding-left:18px;}
+  .cover-meta div:first-child{border-left:none; padding-left:0;}
+  .cover-meta .k{font-family:"JetBrains Mono",monospace; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted);}
+  .cover-meta .v{margin-top:6px; font-size:15px; font-weight:600;}
+
+  /* ---------- sections ---------- */
+  section.block{padding-block:64px; border-bottom:1px solid var(--line);}
+  section.block:last-of-type{border-bottom:none;}
+  .head{display:flex; gap:18px; align-items:baseline; margin-bottom:36px;}
+  .head .num{font-family:"JetBrains Mono",monospace; font-size:14px; color:var(--accent); font-weight:600; flex:none;}
+  .head h2{font-size:clamp(24px,3vw,32px);}
+  .head .sub{margin-top:8px; color:var(--muted); font-size:15.5px; max-width:64ch;}
+  .head-col{display:flex; flex-direction:column;}
+
+  /* module intro cards */
+  .modules{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
+  .module-card{
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:16px;
+    padding:24px; box-shadow:var(--shadow);
+  }
+  .module-card .tag{font-family:"JetBrains Mono",monospace; font-size:11px; color:var(--accent); text-transform:uppercase; letter-spacing:.06em;}
+  .module-card h3{margin-top:10px; font-size:19px;}
+  .module-card p{margin-top:10px; color:var(--muted); font-size:14.5px; line-height:1.5;}
+
+  /* browser frame */
+  .shots{display:grid; grid-template-columns:repeat(2,1fr); gap:20px;}
+  .shots.single{grid-template-columns:1fr;}
+  figure{margin:0;}
+  .browser-frame{
+    border:1px solid var(--line); border-radius:12px; overflow:hidden;
+    background:var(--paper-raised); box-shadow:var(--shadow);
+  }
+  .browser-bar{
+    display:flex; align-items:center; gap:10px; padding:9px 12px;
+    background:var(--paper-dim); border-bottom:1px solid var(--line);
+  }
+  .browser-dots{display:flex; gap:5px;}
+  .browser-dots i{width:7px; height:7px; border-radius:50%; background:var(--line);}
+  .browser-url{
+    font-family:"JetBrains Mono",monospace; font-size:11.5px; color:var(--muted);
+    background:var(--paper); border:1px solid var(--line-soft); border-radius:6px;
+    padding:3px 10px; flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  figcaption{margin-top:10px; font-size:13.5px; color:var(--muted);}
+  figcaption b{color:var(--ink); font-weight:600;}
+
+  /* benefits */
+  .benefit-groups{display:grid; grid-template-columns:repeat(3,1fr); gap:24px;}
+  .benefit-group .gk{font-family:"JetBrains Mono",monospace; font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--accent);}
+  .benefit-group ul{list-style:none; margin:14px 0 0; padding:0; display:flex; flex-direction:column; gap:12px;}
+  .benefit-group li{
+    padding-left:16px; border-left:2px solid var(--line); font-size:14.5px; color:var(--ink-soft); line-height:1.5;
+  }
+
+  /* tech chips */
+  .chiprow{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px;}
+  .chip{
+    font-family:"JetBrains Mono",monospace; font-size:12.5px; padding:6px 12px;
+    border:1px solid var(--line); border-radius:999px; background:var(--paper-raised); color:var(--ink-soft);
+  }
+
+  /* risk table */
+  .table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:14px; background:var(--paper-raised);}
+  table{border-collapse:collapse; width:100%; min-width:760px;}
+  thead th{
+    text-align:left; font-family:"JetBrains Mono",monospace; font-size:11px; text-transform:uppercase;
+    letter-spacing:.06em; color:var(--muted); font-weight:500; padding:14px 18px; border-bottom:1px solid var(--line);
+  }
+  tbody td{padding:16px 18px; border-bottom:1px solid var(--line-soft); font-size:14.5px; vertical-align:top;}
+  tbody tr:last-child td{border-bottom:none;}
+  td.risk-name{font-weight:600; max-width:220px;}
+  td.risk-fix{color:var(--ink-soft);}
+  .sev{
+    display:inline-flex; align-items:center; gap:6px; font-family:"JetBrains Mono",monospace;
+    font-size:11.5px; padding:4px 10px; border-radius:999px; white-space:nowrap; font-weight:500;
+  }
+  .sev::before{content:""; width:6px; height:6px; border-radius:50%;}
+  .sev.low{background:var(--good-bg); color:var(--good);} .sev.low::before{background:var(--good);}
+  .sev.mid{background:var(--warn-bg); color:var(--warn);} .sev.mid::before{background:var(--warn);}
+  .sev.high{background:var(--crit-bg); color:var(--crit);} .sev.high::before{background:var(--crit);}
+  .sev.done{background:var(--good-bg); color:var(--good);}
+  .sev.done::before{content:"✓"; width:auto; height:auto; border-radius:0; background:none; font-size:11px;}
+  tr.cat-row td{
+    padding:12px 18px; font-family:"JetBrains Mono",monospace; font-size:11px; text-transform:uppercase;
+    letter-spacing:.07em; color:var(--muted); background:var(--paper-dim); border-bottom:1px solid var(--line);
+  }
+
+  /* pricing */
+  .price-layout{display:grid; grid-template-columns:1.1fr 1.4fr; gap:32px; align-items:start;}
+  .price-block{background:var(--paper-raised); border:1px solid var(--line); border-radius:16px; padding:28px; box-shadow:var(--shadow);}
+  .price-block .pk{font-family:"JetBrains Mono",monospace; font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--accent);}
+  .price-block .big{font-family:"Unbounded",sans-serif; font-size:clamp(30px,3.4vw,40px); margin-top:10px; font-variant-numeric:tabular-nums;}
+  .price-block .big small{font-family:"Golos Text",sans-serif; font-size:15px; font-weight:500; color:var(--muted);}
+  .price-block .note{margin-top:10px; font-size:13.5px; color:var(--muted); line-height:1.5;}
+  .breakdown{list-style:none; margin:22px 0 0; padding:0; border-top:1px solid var(--line);}
+  .breakdown li{
+    display:flex; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid var(--line-soft);
+    font-size:14px; color:var(--ink-soft);
+  }
+  .breakdown li b{color:var(--ink); font-weight:500;}
+  .breakdown li span.amt{font-family:"JetBrains Mono",monospace; font-variant-numeric:tabular-nums; color:var(--ink); flex:none;}
+  .breakdown li.total{font-weight:600; border-bottom:none; padding-top:16px;}
+  .breakdown li.total b{color:var(--ink); font-family:"Golos Text",sans-serif; font-size:15px;}
+  .breakdown li.total span.amt{font-size:17px; color:var(--accent);}
+
+  .tiers{display:grid; grid-template-columns:repeat(3,1fr); gap:14px;}
+  .tier{
+    border:1px solid var(--line); border-radius:16px; padding:22px 20px; background:var(--paper-raised);
+    display:flex; flex-direction:column; box-shadow:var(--shadow);
+  }
+  .tier.featured{border-color:var(--accent); position:relative; box-shadow:0 1px 2px rgba(22,23,28,.04), 0 14px 30px -14px color-mix(in srgb, var(--accent) 35%, transparent);}
+  .tier.featured::before{
+    content:"Рекомендуем"; position:absolute; top:-11px; left:20px; background:var(--accent); color:var(--accent-ink);
+    font-family:"JetBrains Mono",monospace; font-size:10.5px; text-transform:uppercase; letter-spacing:.06em;
+    padding:4px 10px; border-radius:999px;
+  }
+  .tier .tname{font-family:"Golos Text",sans-serif; font-weight:700; font-size:15.5px;}
+  .tier .tprice{font-family:"Unbounded",sans-serif; font-size:26px; margin-top:10px; font-variant-numeric:tabular-nums;}
+  .tier .tprice small{font-family:"Golos Text",sans-serif; font-size:13px; font-weight:500; color:var(--muted);}
+  .tier ul{list-style:none; margin:16px 0 0; padding:0; display:flex; flex-direction:column; gap:9px; flex:1;}
+  .tier li{font-size:13.5px; color:var(--ink-soft); padding-left:14px; position:relative; line-height:1.45;}
+  .tier li::before{content:"—"; position:absolute; left:0; color:var(--muted);}
+  .price-foot{margin-top:18px; font-size:13px; color:var(--muted); line-height:1.6;}
+
+  @media (max-width:860px){
+    .price-layout{grid-template-columns:1fr;}
+    .tiers{grid-template-columns:1fr;}
+  }
+
+  /* roadmap */
+  .roadmap{display:flex; flex-direction:column; border-top:1px solid var(--line);}
+  .rstep{display:grid; grid-template-columns:64px 1fr; gap:18px; padding:20px 0; border-bottom:1px solid var(--line);}
+  .rstep .rn{font-family:"JetBrains Mono",monospace; color:var(--accent); font-weight:600; font-size:14px;}
+  .rstep h4{font-size:16px; font-weight:600; font-family:"Golos Text",sans-serif;}
+  .rstep p{margin:6px 0 0; color:var(--muted); font-size:14.5px; max-width:62ch;}
+
+  /* footer / CTA */
+  .cta{
+    padding-block:64px 88px;
+    display:flex; flex-wrap:wrap; gap:24px; align-items:flex-end; justify-content:space-between;
+  }
+  .cta h2{font-size:clamp(22px,3vw,30px); max-width:20ch;}
+  .cta .contact{font-size:14.5px; color:var(--muted); line-height:1.7;}
+  .cta .contact b{color:var(--ink); font-weight:600;}
+  .cta .contact .mono{color:var(--ink-soft);}
+
+  @media (max-width:860px){
+    .modules{grid-template-columns:1fr;}
+    .shots{grid-template-columns:1fr;}
+    .benefit-groups{grid-template-columns:1fr;}
+    .cover-meta{grid-template-columns:repeat(2,1fr); row-gap:18px;}
+    .cover-meta div:nth-child(3){border-left:none; padding-left:0;}
+    table{min-width:620px;}
+  }
+</style>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="brandmark"><span class="dot"></span>СПОРТ-АВТО · ПЛАТФОРМА</div>
+    <div class="meta">коммерческое предложение · <span>сентябрь 2026</span></div>
+  </div>
+</div>
+
+<header class="cover">
+  <div class="wrap">
+    <div class="eyebrow">Цифровая платформа автосервиса</div>
+    <h1>СТО, онлайн-запись и личный кабинет в одном контуре</h1>
+    <p class="lede">Обзор трёх модулей платформы avto.komissarovka.ru: как клиент записывается на сервис, как мастера и администраторы ведут расписание, и что видит клиент в своём личном кабинете. Со скриншотами из работающей системы, оценкой рисков и планом дальнейших шагов.</p>
+    <div class="cover-meta">
+      <div><div class="k">Для</div><div class="v">Спорт-авто, Вологда</div></div>
+      <div><div class="k">Домены</div><div class="v mono" style="font-size:13.5px">avto· / sto·komissarovka.ru</div></div>
+      <div><div class="k">Статус</div><div class="v">Работает в продакшене</div></div>
+      <div><div class="k">Точки</div><div class="v">3 филиала СТО</div></div>
+    </div>
+  </div>
+</header>
+
+<section class="block">
+  <div class="wrap">
+    <div class="head"><span class="num">01</span><div class="head-col"><h2>Три модуля — один контур данных</h2><div class="sub">Запись, обслуживание и лояльность завязаны на одну базу: то, что мастер отмечает в календаре, клиент сразу видит в своём кабинете.</div></div></div>
+    <div class="modules">
+      <div class="module-card">
+        <div class="tag">Клиент</div>
+        <h3>Онлайн-запись</h3>
+        <p>Мастер записи на сервис без звонков: автомобиль → филиал → услуга → свободный слот. Работает как для новых, так и для постоянных клиентов.</p>
+      </div>
+      <div class="module-card">
+        <div class="tag">Персонал</div>
+        <h3>Панель СТО</h3>
+        <p>Календарь записей по мастерам, график смен, управление сотрудниками и настройками филиалов — отдельное приложение на sto.komissarovka.ru.</p>
+      </div>
+      <div class="module-card">
+        <div class="tag">Клиент</div>
+        <h3>Личный кабинет</h3>
+        <p>Автомобили, заказы, записи, бонусная карта и история обслуживания клиента — в одном месте, привязано к email.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="head"><span class="num">02</span><div class="head-col"><h2>Онлайн-запись клиента</h2><div class="sub">Пошаговый визард на сайте: автомобиль → филиал → услуга → дата и время. Живые скриншоты процесса записи.</div></div></div>
+    <div class="shots">
+      <figure>
+        <div class="browser-frame"><div class="browser-bar"><div class="browser-dots"><i></i><i></i><i></i></div><div class="browser-url">avto.komissarovka.ru/service</div></div><img src="img/02-service-catalog.png" alt="Каталог услуг автосервиса"></div>
+        <figcaption><b>Каталог услуг</b> — ТО, диагностика, шиномонтаж, ремонт и ещё 5 категорий с ценой «от» и длительностью.</figcaption>
+      </figure>
+      <figure>
+        <div class="browser-frame"><div class="browser-bar"><div class="browser-dots"><i></i><i></i><i></i></div><div class="browser-url">avto.komissarovka.ru/service/booking</div></div><img src="img/04-booking-shop.png" alt="Выбор филиала"></div>
+        <figcaption><b>Шаг 2 — филиал</b> — клиент выбирает один из трёх адресов Спорт-авто в Вологде.</figcaption>
+      </figure>
+      <figure>
+        <div class="browser-frame"><div class="browser-bar"><div class="browser-dots"><i></i><i></i><i></i></div><div class="browser-url">avto.komissarovka.ru/service/booking</div></div><img src="img/05-booking-service.png" alt="Выбор услуги"></div>
+        <figcaption><b>Шаг 3 — услуга</b> — восемь видов работ с ценой, выбрано «Техническое обслуживание».</figcaption>
+      </figure>
+      <figure>
+        <div class="browser-frame"><div class="browser-bar"><div class="browser-dots"><i></i><i></i><i></i></div><div class="browser-url">avto.komissarovka.ru/service/booking</div></div><img src="img/06-booking-datetime.png" alt="Выбор даты"></div>
+        <figcaption><b>Шаг 4 — дата и время</b> — свободные слоты считаются от реального графика мастеров филиала.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="head"><span class="num">03</span><div class="head-col"><h2>Панель СТО — для мастеров и администраторов</h2><div class="sub">Отдельное приложение sto.komissarovka.ru: та же база записей, но со стороны персонала.</div></div></div>
+    <div class="shots">
+      <figure>
+        <div class="browser-frame"><div class="browser-bar"><div class="browser-dots"><i></i><i></i><i></i></div><div class="browser-url">sto.komissarovka.ru</div></div><img src="img/07-sto-calendar.png" alt="Календарь записей"></div>
+        <figcaption><b>Календарь записей</b> — один столбец на мастера, статусы «пришёл / не пришёл / завершена» цветом.</figcaption>
+      </figure>
+      <figure>
+        <div class="browser-frame"><div class="browser-bar"><div class="browser-dots"><i></i><i></i><i></i></div><div class="browser-url">sto.komissarovka.ru/schedule</div></div><img src="img/08-sto-schedule.png" alt="График работы"></div>
+        <figcaption><b>График работы</b> — смены мастеров по филиалам на месяц вперёд, с заполненностью в процентах.</figcaption>
+      </figure>
+      <figure>
+        <div class="browser-frame"><div class="browser-bar"><div class="browser-dots"><i></i><i></i><i></i></div><div class="browser-url">sto.komissarovka.ru/employees</div></div><img src="img/09-sto-employees.png" alt="Сотрудники"></div>
+        <figcaption><b>Сотрудники и доступы</b> — роли (мастер, колл-центр, администратор), онлайн-запись включается точечно.</figcaption>
+      </figure>
+      <figure>
+        <div class="browser-frame"><div class="browser-bar"><div class="browser-dots"><i></i><i></i><i></i></div><div class="browser-url">sto.komissarovka.ru/settings</div></div><img src="img/10-sto-settings.png" alt="Настройки филиалов"></div>
+        <figcaption><b>Настройки филиалов</b> — часы работы и шаг записи для каждого адреса напрямую влияют на слоты клиента.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="head"><span class="num">04</span><div class="head-col"><h2>Личный кабинет клиента</h2><div class="sub">Реальный аккаунт клиента на avto.komissarovka.ru — вход по одноразовому коду на email, без пароля.</div></div></div>
+    <div class="shots">
+      <figure>
+        <div class="browser-frame"><div class="browser-bar"><div class="browser-dots"><i></i><i></i><i></i></div><div class="browser-url">avto.komissarovka.ru/account/cars</div></div><img src="img/11-account-cars.png" alt="Мои автомобили"></div>
+        <figcaption><b>Мои автомобили</b> — карточка авто привязывается к записям, заказам и истории обслуживания.</figcaption>
+      </figure>
+      <figure>
+        <div class="browser-frame"><div class="browser-bar"><div class="browser-dots"><i></i><i></i><i></i></div><div class="browser-url">avto.komissarovka.ru/account/bookings</div></div><img src="img/12-account-bookings.png" alt="Записи в сервис"></div>
+        <figcaption><b>Записи в сервис</b> — та же запись, что видна мастеру в календаре СТО, доступна клиенту здесь же.</figcaption>
+      </figure>
+      <figure>
+        <div class="browser-frame"><div class="browser-bar"><div class="browser-dots"><i></i><i></i><i></i></div><div class="browser-url">avto.komissarovka.ru/account/orders</div></div><img src="img/13-account-orders.png" alt="Мои заказы"></div>
+        <figcaption><b>Мои заказы</b> — заказы запчастей из каталога, статус и сумма.</figcaption>
+      </figure>
+      <figure>
+        <div class="browser-frame"><div class="browser-bar"><div class="browser-dots"><i></i><i></i><i></i></div><div class="browser-url">avto.komissarovka.ru/account/bonuses</div></div><img src="img/14-account-bonuses.png" alt="Бонусная карта"></div>
+        <figcaption><b>Бонусная карта</b> — баланс и QR-код физической карты лояльности подтягиваются из 1С (номер скрыт для показа).</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="head"><span class="num">05</span><div class="head-col"><h2>Что это даёт бизнесу</h2><div class="sub">Не гипотетические метрики, а то, что система реально умеет сегодня.</div></div></div>
+    <div class="benefit-groups">
+      <div class="benefit-group">
+        <div class="gk">Для клиента</div>
+        <ul>
+          <li>Запись на сервис без звонка — в любое время, с реальными свободными слотами мастера.</li>
+          <li>Вся история: авто, заказы, записи и обслуживание — в одном кабинете под своим email.</li>
+          <li>Бонусная карта и QR-код доступны с телефона, без физической карты под рукой.</li>
+        </ul>
+      </div>
+      <div class="benefit-group">
+        <div class="gk">Для персонала</div>
+        <ul>
+          <li>Один календарь на всех мастеров и филиалы вместо тетради или звонков администратору.</li>
+          <li>Расписание смен и доступ по ролям — мастер, колл-центр, администратор филиала, главный администратор.</li>
+          <li>Перенос записи и смена мастера проверяются автоматически на пересечение слотов.</li>
+        </ul>
+      </div>
+      <div class="benefit-group">
+        <div class="gk">Для управления</div>
+        <ul>
+          <li>Каталог и остатки синхронизируются напрямую из 1С:УТ11 — не нужно вести цены в двух местах.</li>
+          <li>Push- и email-уведомления о заказах и записях включаются в настройках без разработчика.</li>
+          <li>Устанавливается на телефон как приложение (PWA) — не требует магазина приложений.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="chiprow">
+      <span class="chip">React + TypeScript</span>
+      <span class="chip">Node.js / Express</span>
+      <span class="chip">PostgreSQL</span>
+      <span class="chip">1С:УТ11 · OData</span>
+      <span class="chip">PWA + Push (Web Push)</span>
+      <span class="chip">nginx · Let's Encrypt</span>
+      <span class="chip">Хостинг — сервер в РФ</span>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="head"><span class="num">06</span><div class="head-col"><h2>Стоимость</h2><div class="sub">Фиксированная цена внедрения под ключ + абонентская плата за поддержку — тариф выбирается по нужной скорости реакции.</div></div></div>
+    <div class="price-layout">
+      <div class="price-block">
+        <div class="pk">Внедрение · единоразово</div>
+        <div class="big">350 000 ₽</div>
+        <div class="note">Под ключ: установка на сервере в РФ, брендирование, интеграция с 1С, перенос данных, обучение персонала. Оплата — 50% перед стартом, 50% после запуска.</div>
+        <ul class="breakdown">
+          <li><b>Сервер, домен, SSL</b><span class="amt">35 000 ₽</span></li>
+          <li><b>Брендирование под заказчика</b><span class="amt">25 000 ₽</span></li>
+          <li><b>Интеграция с 1С (OData, синхронизация)</b><span class="amt">180 000 ₽</span></li>
+          <li><b>Перенос каталога, филиалов, сотрудников</b><span class="amt">45 000 ₽</span></li>
+          <li><b>Настройка записи и графиков мастеров</b><span class="amt">30 000 ₽</span></li>
+          <li><b>Обучение персонала, документация</b><span class="amt">15 000 ₽</span></li>
+          <li><b>Тестирование и запуск</b><span class="amt">20 000 ₽</span></li>
+          <li class="total"><b>Итого</b><span class="amt">350 000 ₽</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="tiers">
+          <div class="tier">
+            <div class="tname">Базовый</div>
+            <div class="tprice">15 000 ₽ <small>/ мес</small></div>
+            <ul>
+              <li>Хостинг, домен, SSL-сертификат</li>
+              <li>Резервное копирование базы данных</li>
+              <li>Устранение критических сбоев — ответ до 48 часов</li>
+              <li>Обновления безопасности</li>
+            </ul>
+          </div>
+          <div class="tier featured">
+            <div class="tname">Стандарт</div>
+            <div class="tprice">30 000 ₽ <small>/ мес</small></div>
+            <ul>
+              <li>Всё из тарифа «Базовый»</li>
+              <li>Ответ в течение 8 рабочих часов</li>
+              <li>До 8 часов доработок и правок в месяц</li>
+              <li>Контроль синхронизации с 1С с уведомлением о сбое</li>
+            </ul>
+          </div>
+          <div class="tier">
+            <div class="tname">Премиум</div>
+            <div class="tprice">55 000 ₽ <small>/ мес</small></div>
+            <ul>
+              <li>Всё из тарифа «Стандарт»</li>
+              <li>Ответ в течение 2 часов, включая выходные</li>
+              <li>До 20 часов доработок в месяц</li>
+              <li>Приоритет на разработку новых функций</li>
+              <li>Закреплённый разработчик на связи</li>
+            </ul>
+          </div>
+        </div>
+        <div class="price-foot">Тариф можно сменить в любой месяц. Расчёт внедрения — для одного филиала на старте и типовой конфигурации 1С:Управление торговлей 11; дополнительные филиалы, нетиповая версия 1С или большой объём исторических данных для переноса уточняются после аудита базы заказчика.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="head"><span class="num">07</span><div class="head-col"><h2>Риски и меры</h2><div class="sub">Честная картина того, что уже учтено и что стоит держать в поле зрения дальше.</div></div></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Риск</th><th>Уровень</th><th>Мера / статус</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="risk-name">Локализация персональных данных клиентов (152-ФЗ)</td>
+            <td><span class="sev done">Решено</span></td>
+            <td class="risk-fix">При внедрении сервер разворачивается на хостинге в РФ с первого дня — вопрос локализации данных закрыт на этапе установки, а не откладывается на потом.</td>
+          </tr>
+          <tr>
+            <td class="risk-name">Синхронизация каталога с 1С (OData) может «протухать» без предупреждения</td>
+            <td><span class="sev mid">Средний</span></td>
+            <td class="risk-fix">Цены и остатки берутся напрямую из 1С:УТ11 по расписанию; нужен мониторинг свежести последнего синка и алерт при простое.</td>
+          </tr>
+          <tr>
+            <td class="risk-name">Пустой график мастера скрывает все слоты записи для клиента</td>
+            <td><span class="sev mid">Средний</span></td>
+            <td class="risk-fix">Уже находили и чинили такой случай на проде. Новому мастеру нужно сразу выставлять график — иначе онлайн-запись на него «сломана» незаметно.</td>
+          </tr>
+          <tr>
+            <td class="risk-name">Часть каталога — товары без фотографии</td>
+            <td><span class="sev low">Низкий</span></td>
+            <td class="risk-fix">Показывается аккуратная заглушка «Фото товара отсутствует» вместо пустого места; фото добавляются по мере новых выгрузок 1С.</td>
+          </tr>
+          <tr>
+            <td class="risk-name">Онлайн-оплата не подключена — расчёт только оффлайн</td>
+            <td><span class="sev mid">Средний</span></td>
+            <td class="risk-fix">Технически заложено место под платёжный статус и шлюз; интеграция — следующий шаг, не блокирует текущую работу.</td>
+          </tr>
+          <tr>
+            <td class="risk-name">Карта лояльности синхронизируется скрейпингом второй базы 1С, а не через API</td>
+            <td><span class="sev low">Низкий</span></td>
+            <td class="risk-fix">У этой базы нет OData. Рабочее решение по расписанию уже в проде; предложен HTTP-сервис на стороне 1С как более надёжная замена.</td>
+          </tr>
+          <tr class="cat-row"><td colspan="3">При передаче проекта</td></tr>
+          <tr>
+            <td class="risk-name">Простой сайта в момент переноса на сервер заказчика</td>
+            <td><span class="sev mid">Средний</span></td>
+            <td class="risk-fix">Перенос делается по чек-листу: новый сервер поднимается и проверяется заранее, старый выключается только после сверки — окно простоя измеряется минутами переключения DNS, а не часами настройки с нуля.</td>
+          </tr>
+          <tr>
+            <td class="risk-name">Зависимость от текущей команды разработки после сдачи — что если исполнитель станет недоступен</td>
+            <td><span class="sev mid">Средний</span></td>
+            <td class="risk-fix">В передачу входит весь исходный код, доступы к серверу и 1С, база данных и техническая карта проекта (PROJECT_MAP.md). Заказчик не привязан к конкретному разработчику — эксплуатацию и доработки может продолжить любая команда.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap">
+    <div class="head"><span class="num">08</span><div class="head-col"><h2>Дальнейшие шаги</h2><div class="sub">Что имеет смысл сделать следующим, по приоритету.</div></div></div>
+    <div class="roadmap">
+      <div class="rstep"><div class="rn">01</div><div><h4>Мониторинг синхронизации с 1С</h4><p>Алерт, если выгрузка цен/остатков не обновлялась дольше суток — сейчас это можно пропустить незаметно.</p></div></div>
+      <div class="rstep"><div class="rn">02</div><div><h4>Чек-лист передачи проекта</h4><p>Домен, SSL, доступы к серверу и 1С, свежий бэкап базы и техническая карта проекта — готовится заранее, до момента переключения на сервер заказчика.</p></div></div>
+      <div class="rstep"><div class="rn">03</div><div><h4>Онлайн-оплата</h4><p>Подключение платёжного шлюза поверх уже готового поля payment_status в заказах.</p></div></div>
+      <div class="rstep"><div class="rn">04</div><div><h4>HTTP-сервис для карты лояльности</h4><p>Заменит периодический скрейпинг второй базы 1С на прямой и более быстрый обмен данными.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta wrap">
+  <h2>Все три модуля уже работают на проде — можно показать вживую.</h2>
+  <div class="contact">
+    <div><b>Спорт-авто</b> · Вологда, 3 филиала</div>
+    <div class="mono">avto.komissarovka.ru · sto.komissarovka.ru</div>
+    <div class="mono">+7 (8172) 54-00-44</div>
+  </div>
+</section>

@@ -1,0 +1,106 @@
+[
+{
+"id": "0a75ba53-22ed-11e9-96cd-0cc47ac3b0f3",
+"slug": "bytovaya-himiya",
+"title": "Бытовая химия",
+"image": "/img/placeholders/gift.svg",
+"icon": "gift",
+"productCount": 633
+},
+{
+"id": "a9464c7c-1fa0-11e9-96cd-0cc47ac3b0f3",
+"slug": "apparaty-vysokogo-davleniya-avd",
+"title": "Аппараты высокого давления (авд)",
+"image": "/img/placeholders/truck.svg",
+"icon": "truck",
+"productCount": 306
+},
+{
+"id": "0a75ba54-22ed-11e9-96cd-0cc47ac3b0f3",
+"slug": "turizm-otdyh",
+"title": "Туризм, отдых",
+"image": "/img/placeholders/bag.svg",
+"icon": "bag",
+"productCount": 119
+},
+{
+"id": "a9464c7e-1fa0-11e9-96cd-0cc47ac3b0f3",
+"slug": "uborochnoe-oborudovanie",
+"title": "Уборочное оборудование",
+"image": "/img/placeholders/wrench.svg",
+"icon": "wrench",
+"productCount": 84
+},
+{
+"id": "a9464c7f-1fa0-11e9-96cd-0cc47ac3b0f3",
+"slug": "soputstvuyuschie-tovary",
+"title": "Сопутствующие товары",
+"image": "/img/placeholders/filter.svg",
+"icon": "filter",
+"productCount": 81
+},
+{
+"id": "0a75ba52-22ed-11e9-96cd-0cc47ac3b0f3",
+"slug": "perchatki-rabochie",
+"title": "Перчатки рабочие",
+"image": "/img/placeholders/bag.svg",
+"icon": "bag",
+"productCount": 45
+},
+{
+"id": "9524792b-46ac-11de-b880-00151753b84d",
+"slug": "elementy-pitaniya",
+"title": "Элементы питания",
+"image": "/img/placeholders/bag.svg",
+"icon": "bag",
+"productCount": 36
+},
+{
+"id": "1dce6395-1fb9-11e9-96cd-0cc47ac3b0f3",
+"slug": "telezhki",
+"title": "Тележки",
+"image": "/img/placeholders/truck.svg",
+"icon": "truck",
+"productCount": 32
+},
+{
+"id": "1dce6394-1fb9-11e9-96cd-0cc47ac3b0f3",
+"slug": "verstaki",
+"title": "Верстаки",
+"image": "/img/placeholders/wrench.svg",
+"icon": "wrench",
+"productCount": 24
+},
+{
+"id": "1dce6398-1fb9-11e9-96cd-0cc47ac3b0f3",
+"slug": "aksessuary-dlya-mebeli",
+"title": "Аксессуары для мебели",
+"image": "/img/placeholders/building.svg",
+"icon": "building",
+"productCount": 16
+},
+{
+"id": "1dce6397-1fb9-11e9-96cd-0cc47ac3b0f3",
+"slug": "lezhaki-i-sideniya",
+"title": "Лежаки и сидения",
+"image": "/img/placeholders/building.svg",
+"icon": "building",
+"productCount": 15
+},
+{
+"id": "0c2e660c-75f3-11ed-97b9-9457a55cb207",
+"slug": "stellazhi",
+"title": "Стеллажи",
+"image": "/img/placeholders/building.svg",
+"icon": "building",
+"productCount": 10
+},
+{
+"id": "1dce6396-1fb9-11e9-96cd-0cc47ac3b0f3",
+"slug": "shkafy",
+"title": "Шкафы",
+"image": "/img/placeholders/building.svg",
+"icon": "building",
+"productCount": 7
+}
+]

@@ -1,0 +1,35 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Secrets
+server/.env
+server/secrets/
+
+# Bulk product photography synced from the 1C export (regenerable — see
+# server/data/product_photos.json + scripts/apply_product_photos.mjs), too large for git
+public/img/products/
+
+# Admin-uploaded images (push campaign images, etc.) — not source, lives only on the server
+public/img/uploads/
